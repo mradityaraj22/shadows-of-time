@@ -1,0 +1,67 @@
+id,eclipse,saka,year_read_as,month,tithi,weekday,date,lat,lon,place,note
+23:3,lunar,765,expired,Chaitra,15,Mon,843-3-19,-7.5,112.5,Java,
+23:59,solar,788,expired,Jyeshtha,30,Sun,866-6-16,16.1,75.8,Sirur,
+23:7,lunar,851,expired,Magha,15,Sun,930-1-17,15.4,75.6,Karnataka,
+23:61,solar,867,expired,Bhadrapada,30,Tue,945-9-9,17.2,75.9,Salotgi,
+23:63,solar,893,expired,Ashvina,30,Sun,971-10-22,15.2,75.2,Adaragunchi,
+26:1,lunar,899,expired,Ashadha,15,Tue,977-7-3,12.5,76.7,Mysore region,
+23:11,lunar,939,expired,Karttika,15,,1017-11-6,19.2,73.0,Thana,
+23:65,solar,972,expired,Pausha,30,Tue,1051-1-15,21.2,72.8,Surat,
+24:150,solar,976,expired,Vaishakha,30,,1054-5-10,16.7,75.7,Honwad,stated weekday is one day off
+23:66,solar,991,expired,Ashadha,30,,1069-7-21,20.5,75.1,Vaghli,
+24:155,solar,1096,expired,Jyeshtha,30,,1174-6-1,15.1,75.3,Hulgur,stated weekday is one day off
+23:25,lunar,1096,expired,Margashirsha,15,Sun,1174-11-10,15.1,75.3,Hulgur,
+23:71,solar,1113,expired,Jyeshtha,30,Sun,1191-6-23,15.4,75.6,Karnataka,
+23:72,solar,1113,expired,Margashirsha,30,,1191-12-18,14.6,75.6,Chaudadampur,
+23:26,lunar,1114,expired,Margashirsha,15,Sat,1192-11-21,15.4,75.6,Gadag,
+26:2,solar,1118,current,Ashvina,30,Thu,1195-10-5,12.5,76.7,Mysore region,"the month is worked out by Kielhorn, not stated"
+24:141,lunar,1128,short by 1,Shravana,15,,1207-8-9,20.35,74.95,Patna in Khandesh,
+24:157,lunar,1145,current,Karttika,15,,1222-10-22,15.9,75.2,Munolli,stated weekday is wrong
+24:158,lunar,1148,current,Bhadrapada,15,,1225-8-19,14.6,75.6,Chaudadampur,stated weekday is one day off
+23:31,lunar,1158,expired,Magha,15,Mon,1237-1-12,16.7,74.2,Kolhapur,
+23:74,solar,1189,expired,Jyeshtha,30,Wed,1267-5-25,15.1,75.3,Hulgur,
+23:36,lunar,1194,expired,Magha,15,,1273-2-3,16.7,74.2,Kolhapur,
+23:39,lunar,1301,expired,Jyeshtha,15,Tue,1379-5-31,15.3,76.5,Vijayanagara,
+23:57,solar,1313,expired,Vaishakha,30,Wed,1391-4-5,15.3,76.5,Vijayanagara,month fits only a full-moon-ending count
+26:4,lunar,1448,expired,Ashadha,15,,1526-6-24,12.1,76.7,Hemmige,
+23:45,lunar,1451,expired,Vaishakha,15,Fri,1529-4-23,15.3,76.5,Vijayanagara,
+23:46,lunar,1460,expired,Karttika,15,Wed,1538-11-6,14.5,75.8,Harihar,
+26:6,solar,1478,expired,Karttika,30,Mon,1556-11-2,12.2,76.9,Tumbala,
+24:199,solar,1478,expired,Margashirsha,30,,1556-11-2,12.7,80.0,Chingleput,the eclipse was one month before the stated month
+24:159,lunar,1483,expired,Magha,15,,1562-1-20,14.5,75.8,Harihar,stated weekday is one day off
+23:48,lunar,1506,expired,Karttika,15,,1584-11-7,13.2,77.7,Devanhalli,
+26:7,lunar,1542,expired,Margashirsha,15,,1620-11-29,12.6,76.7,Anevala,
+23:51,lunar,1644,expired,Margashirsha,15,Tue,1722-12-11,12.6,76.7,Tonnur,
+24:172,lunar,730,,Vaishakha,15,,none,20.0,74.0,Wani,Kielhorn: no eclipse on the stated day
+24:176,solar,922,,Bhadrapada,30,,none,19.6,74.2,Sangamner,Kielhorn: no eclipse on the stated day
+24:187,lunar,1084,,Jyeshtha,15,,none,15.95,75.8,Pattadakal,Kielhorn: no eclipse on the stated day
+24:193,solar,1174,,Jyeshtha,30,,none,15.9,75.2,Munolli,Kielhorn: no eclipse on the stated day
+24:197,lunar,1276,,Magha,15,,none,14.5,75.8,Harihar,Kielhorn: no eclipse on the stated day
+24:198,lunar,1377,,Bhadrapada,15,,none,16.1,80.2,Kondavidu,Kielhorn: no eclipse on the stated day
+23:4,none,782,expired,Jyeshtha,9,Fri,860-5-3,,,,
+23:12,none,946,expired,Vaishakha,15,Sun,1024-4-26,,,,
+23:17,none,1037,expired,Margashirsha,14,Thu,1115-12-2,,,,
+23:18,none,1045,expired,Vaishakha,15,Thu,1123-4-12,,,,
+23:19,none,1045,expired,Shravana,10,Fri,1123-8-3,,,,
+23:20,none,1076,expired,Ashadha,5,Thu,1154-6-17,,,,
+23:21,none,1078,expired,Vaishakha,3,Tue,1156-4-24,,,,
+23:24,none,1085,expired,Ashadha,9,Wed,1163-6-12,,,,
+23:27,none,1121,expired,Ashadha,8,Thu,1199-6-3,,,,
+23:28,none,1145,expired,Bhadrapada,5,Fri,1223-9-1,,,,
+23:29,none,1156,expired,Vaishakha,15,Sat,1234-4-15,,,,
+23:30,none,1156,expired,Phalguna,3,Wed,1235-2-21,,,,
+23:37,none,1200,expired,Chaitra,1,Fri,1278-3-25,,,,
+23:38,none,1227,expired,Margashirsha,5,Mon,1305-11-22,,,,
+23:40,none,1301,expired,Karttika,12,Sun,1379-10-23,,,,
+23:41,none,1332,expired,Bhadrapada,12,Mon,1410-8-11,,,,
+23:43,none,1436,expired,Phalguna,3,Fri,1515-2-16,,,,
+23:44,none,1450,expired,Chaitra,13,Thu,1528-4-2,,,,
+23:47,none,1476,expired,Vaishakha,14,Mon,1554-4-16,,,,
+23:49,none,1543,expired,Vaishakha,3,Sat,1621-4-14,,,,
+23:52,none,1650,expired,Karttika,2,Wed,1728-10-23,,,,
+23:53,none,1683,expired,Chaitra,1,Mon,1761-4-6G,,,,
+23:62,none,867,expired,Margashirsha,28,Fri,945-12-5,,,,
+23:64,none,904,expired,Chaitra,23,Mon,982-3-20,,,,
+23:67,none,1047,expired,Bhadrapada,28,Fri,1125-8-28,,,,
+23:68,none,1050,expired,Phalguna,18,Sun,1129-3-10,,,,
+23:73,none,1137,expired,Bhadrapada,30,Thu,1215-9-24,,,,

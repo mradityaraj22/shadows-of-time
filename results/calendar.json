@@ -1,0 +1,36 @@
+{
+ "dates": 60,
+ "weekday_ok": 1.0,
+ "tithi_ok": 1.0,
+ "month_ok": 0.95,
+ "year_ok": 1.0,
+ "misses": {
+  "weekday": [],
+  "tithi": [],
+  "month": [
+   [
+    "23:25",
+    "Margashirsha",
+    "Karttika",
+    "",
+    ""
+   ],
+   [
+    "23:57",
+    "Vaishakha",
+    "Chaitra",
+    "ok if months end at full moon",
+    "month fits only a full-moon-ending count"
+   ],
+   [
+    "24:199",
+    "Margashirsha",
+    "Karttika",
+    "ok if months end at full moon",
+    "the eclipse was one month before the stated month"
+   ]
+  ],
+  "year": []
+ },
+ "passed": true
+}
