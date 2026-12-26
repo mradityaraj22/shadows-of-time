@@ -21,8 +21,8 @@ Read it like you are telling a friend a strange story, not like a lesson. Leave 
 | 48.9 to 51.2 | So where is the mistake? | clip 2 |
 | 51.4 to 54.6 | A wrong year? Or an eclipse that nobody there could see? | clip 2 |
 | 55.2 to 59.0 | In 1896 a scholar had counted how often old records make such mistakes. |  |
-| 59.3 to 64.0 | 613 came out 5.3 times likelier than 612. |  |
-| 64.6 to 69.2 | The best answer: 23 July 613. 69% sure. |  |
+| 59.3 to 64.0 | 613 came out 2.5 times likelier than 612. |  |
+| 64.6 to 69.2 | The best answer: 23 July 613. 57% sure. |  |
 | 69.5 to 73.4 | Not proof. The best answer, and how far to trust it. |  |
 | 74.0 to 78.4 | Perhaps the king looked up that day. I cannot be sure. | clip 3 |
 

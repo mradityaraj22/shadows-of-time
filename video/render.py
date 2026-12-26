@@ -428,6 +428,7 @@ def answer(t):
     a = blank() + stars() * 0.35
     pen = Pen()
     rows = [(N["First"], FIRST["posterior"], GOLD), ("No eclipse fits", R["none"], DIM), (N["Second"], SECOND["posterior"], IVORY), (f"All {R['candidates'] - 2} others", R["others"], DIM)]
+    rows.sort(key=lambda r: -r[1])
     x0, w, y0, gap = 110, 860, 440, 175
     grow = [float(ease((u - 0.3 - 0.45 * i) / 1.3)) for i in range(4)]
     for i, (name, p, c) in enumerate(rows):
