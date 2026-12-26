@@ -7,7 +7,7 @@ be wrong, the failure stays in RESEARCH_LOG.md with the reason.
 ## What I compare with
 | Source | What it gives | Its Moon and Sun | Its delta-T |
 | --- | --- | --- | --- |
-| Five Millennium Catalog of Solar Eclipses, NASA/TP-2008-214170 (Espenak & Meeus) | time, type, gamma, magnitude, place, duration | ELP-2000/82 and VSOP87, lunar acceleration -25.858"/cy² | Morrison & Stephenson 2004 fits, printed per eclipse |
+| Five Millennium Catalog of Solar Eclipses, NASA/TP-2009-214174 (Espenak & Meeus) | time, type, gamma, magnitude, place, duration | ELP-2000/82 and VSOP87, lunar acceleration -25.858"/cy² | Morrison & Stephenson 2004 fits, printed per eclipse |
 | Five Millennium Catalog of Lunar Eclipses, NASA/TP-2009-214173 (Espenak & Meeus) | time, type, gamma, magnitudes, durations | same | same |
 | NASA 2009 Eclipse Bulletin, NASA/TP-2008-214169, Table 9 | local times and magnitudes for Indian cities | JPL ephemeris | 65.9 s |
 | This engine | all of the above | JPL DE441, lunar acceleration about -25.936"/cy² | selectable, see below |

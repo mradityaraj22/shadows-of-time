@@ -7,7 +7,7 @@ import numpy as np
 from skyfield.api import load
 
 GREGORIAN_START = 2299160.5  # 1582 October 15
-NDOT_DE441 = -25.936         # Moon's tidal acceleration in DE440/DE441, arcsec/cy^2 (Park et al. 2021)
+NDOT_DE441 = -25.936         # Moon's tidal acceleration in DE440/DE441, arcsec/cy^2 (value used by Swiss Ephemeris 2.10, from J. Giorgini of JPL; not printed in Park et al. 2021)
 
 
 def jd_from_date(y, m, d, julian=None):

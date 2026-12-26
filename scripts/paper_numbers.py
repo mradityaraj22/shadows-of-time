@@ -35,7 +35,7 @@ def table(name, spec, head, rows):
 
 
 def tex(s):
-    return s.replace("%", r"\%").replace("delta-T", r"$\Delta T$").replace("&", r"\&")
+    return s.replace("%", r"\%").replace("delta-T", r"$\Delta T$").replace("Delta-T", r"$\Delta T$").replace("&", r"\&")
 
 
 def main():
@@ -107,8 +107,13 @@ def main():
           [[r"\emph{As fixed in advance}", pc(a["posterior"]), pc(c["posterior"]), pc(r["none"]), N["FirstYear"]]] +
           [[tex(s["change"]), pc(s["first"]), pc(s["second"]), pc(s["none"]), r"\emph{none}" if s["leader"] == "none" else s["leader"].split()[0]] for s in r["sensitivity"]])
     # Independent tool
-    N.update(IndN=len(ind["rows"]), IndTime=f"{max(abs(x['time_difference_s']) for x in ind['rows']):.0f}",
-             IndMag=sig(max(abs(x["magnitude"] - x["ours_magnitude"]) for x in ind["rows"]), 1))
+    for tag, key in (("Ae", "astronomy_engine"), ("Sw", "swiss_moshier")):
+        q = ind[key]["rows"]
+        N[f"{tag}Time"] = f"{max(abs(x['time_difference_s']) for x in q):.0f}"
+        N[f"{tag}Mag"] = sig(max(abs(x["magnitude"] - x["ours_magnitude"]) for x in q), 1)
+        N[f"{tag}Tidal"] = f"{ind[key]['extra_tidal_arcsec_per_cy2']:.1f}"
+        N[f"{tag}First"] = f"{q[0]['magnitude']:.2f}"
+    N["IndN"] = len(ind["swiss_moshier"]["rows"])
     (OUT / "numbers.tex").write_text("".join(f"\\newcommand{{\\{k}}}{{{val}}}\n" for k, val in N.items()))
     (ROOT / "results/numbers.json").write_text(json.dumps({k: str(x).replace("\\%", "%") for k, x in N.items()}, indent=1) + "\n")
     for k, val in N.items():

@@ -53,9 +53,9 @@ def reliability():
     for name, colour in (("as assumed", BLUE), ("invisible eclipses commoner (0.30)", GOLD)):
         r = np.array(b["simulated"][name]["reliability"])
         r = r[r[:, 2] >= 10]
-        ax[0].plot(r[:, 0], r[:, 1], "o-", color=colour, ms=4, lw=1, label=name.capitalize())
+        ax[0].plot(r[:, 0], r[:, 1], "o-", color=colour, ms=4, lw=1, label=name.capitalize().replace(" (0.30)", ""))
     ax[0].set(xlabel="Confidence of the engine", ylabel="Share that was right", title="Is its confidence honest?", xlim=(0, 1.02), ylim=(0, 1.02))
-    ax[0].legend(fontsize=7.5, loc="upper left")
+    ax[0].legend(fontsize=7.5, loc="lower right")
     names = list(b["simulated"]) + ["real"]
     ours = [b["simulated"][n]["top1"] for n in names[:-1]] + [b["real"]["top1"]]
     base = [b["simulated"][n]["baseline_top1"] for n in names[:-1]] + [b["real"]["baseline_top1"]]
@@ -96,7 +96,7 @@ def maps():
         a.plot(75.68, 15.92, "o", color=INK, ms=4)
         a.annotate("Badami", (75.68, 15.92), xytext=(5, -9), textcoords="offset points", fontsize=8)
         a.set(xlim=(lon[0], lon[-1]), ylim=(lat[0], lat[-1]), title=f"{nice(c['date'])} CE", xlabel="Longitude (degrees east)")
-        a.set_aspect("equal" if not wide else "auto")
+        a.set_box_aspect(1)
     ax[0].set_ylabel("Latitude (degrees north)")
     fig.tight_layout()
     save(fig, "maps")
@@ -119,7 +119,7 @@ def posterior():
         ax[1].plot(c[:, 0], c[:, k], color=colour, label=n)
     ax[1].axvline(r["model"]["invisible_solar"], color=INK, lw=0.7, ls=":")
     ax[1].text(r["model"]["invisible_solar"] + 0.01, 0.95, "used here", fontsize=7.5, va="top")
-    ax[1].set(xlabel="Chance that a record names an eclipse nobody there could see", ylabel="Probability", ylim=(0, 1), title="What the answer hangs on")
+    ax[1].set(xlabel="Chance that a record names an unseen eclipse", ylabel="Probability", ylim=(0, 1), title="What the answer hangs on")
     ax[1].legend(fontsize=7.5)
     fig.tight_layout()
     save(fig, "posterior")

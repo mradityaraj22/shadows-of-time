@@ -1,0 +1,179 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{graphicx,booktabs,microtype,xcolor,fancyhdr,caption,enumitem}
+\usepackage[authoryear,round]{natbib}
+\usepackage[hidelinks,pdftitle={Shadows of Time},pdfauthor={Aditya Raj}]{hyperref}
+\usepackage{xurl}
+\input{generated/numbers}
+\captionsetup{font=small,labelfont=bf}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\itshape Preprint, not peer reviewed}\rhead{\small Shadows of Time}\cfoot{\thepage}
+\setlength{\headheight}{14pt}
+\newcommand{\known}{\textsuperscript{\textsf{[K]}}}
+\newcommand{\inferred}{\textsuperscript{\textsf{[I]}}}
+\newcommand{\assumed}{\textsuperscript{\textsf{[A]}}}
+\title{\textbf{Shadows of Time}\\[4pt]\large Which solar eclipse does the Hyderabad grant of Pulakeshin~II mean,\\and how certain can we be?}
+\author{Aditya Raj\\[2pt]\small Independent student project. The author studies at the University of Edinburgh,\\\small which has not reviewed, funded or endorsed this work.}
+\date{26 December 2026\\[4pt]\textbf{Preprint, not peer reviewed}}
+\begin{document}
+\maketitle\thispagestyle{fancy}
+
+\begin{abstract}
+\noindent A seventh-century copper-plate grant of the Early Chalukya king Pulakeshin~II was made ``on account of an eclipse of the sun'', at the new moon of the month
+Bhadrapada, when 534 years of the Shaka era had elapsed. Scholars have disagreed since the 1880s. The eclipse of \Second{} fits the year as
+written but happened at night in India. The eclipse of \First{} was nearly total at the king's capital, but falls one year late. I rank all \NCand{} solar
+eclipses within a century of the stated year with an explicit Bayesian model whose error rates come mostly from published counts of other Shaka dates, and
+which allows for the answer that no eclipse fits. The model and its limits were fixed before the ranking was run. The probabilities are \FirstP{} for \First, \SecondP{} for \Second{} and
+\NoneP{} for no eclipse at all. By a scale set in advance this is ``leading but open'', not an identification. The answer depends most on how often scribes wrote a year one too low, how often records name eclipses that nobody
+local could see, and whether months ended at the full moon. The eclipse engine agrees with NASA's catalogues within every limit from 500 to 2100~CE; it misses two limits before 500~CE, and one of the two outside tools
+used as a check also missed its limits. Both failures are reported.
+\end{abstract}
+
+\section{Introduction}
+Old records often mention an eclipse and leave out what we would need to identify it. The usual method is to look in a table for an eclipse that matches the year and place. When
+two eclipses each match only part of the text, the choice becomes a matter of judgement, and the uncertainty is rarely given as a number.
+
+This paper asks one question: \emph{given an incomplete account of an eclipse, which real eclipse fits it best, and how certain can we be?} I test it on one well-known and disputed
+Indian record. The record is early medieval, not ancient. The text gives the eclipse as the occasion of a gift. It does not say that anyone saw it, and nothing here is evidence about what its writers knew of astronomy.
+
+Statements are marked \known{} when a source or a calculation checked here supports them directly, \inferred{} when they follow from such facts by reasoning, and \assumed{} when they are choices of mine.
+
+\section{Related work}
+\textbf{Eclipses and the Earth's rotation.} Historical eclipses are mostly used in the opposite direction: a securely dated record constrains $\Delta T$, the difference between uniform time and time kept by the Earth's rotation
+\citep{MorrisonStephenson2004,Stephenson2016,Morrison2021}. \citet{Hayakawa2022} did this for Byzantine records of the fourth to seventh centuries, and \citet{Murata2023} show how doubtful such records can be.
+
+\textbf{Dating from eclipses, with probabilities.} \citet{BaikouzisMagnasco2008} scanned every new moon in a long interval against clues in the \emph{Odyssey}, and \citet{Querejeta2011} works out how often eclipses repeat after known cycles, for the eclipse of Thales. \citet{Vahia2013} compare hundreds of Indian eclipse records with calculation, taking the records to be observations.
+
+\textbf{Indian records.} \citet{Kielhorn1896} checked hundreds of inscription dates in the Shaka era, and his counts are the backbone of the model here. \citet{SewellDikshit1896} gave tables and rules for the calendar.
+\citet{ShylajaGanesha2016} collected astronomical references in inscriptions, and Kapoor studied single records in detail \citep{Kapoor2019IAU,Kapoor2024}. The closest precedent I found is \citet{Kapoor2023}, who filters the eclipses of 601 to 1699 by month, weekday and star to six candidates and then chooses one on historical grounds.
+
+\textbf{What is and is not new.} Neither candidate eclipse is new, and nor is the argument for either of them (Section~\ref{sec:record}). The astronomy uses standard methods and published ephemerides. What I believe is new is the combination: every eclipse in two
+centuries ranked for one Indian inscription, with measured error rates, a ``none of them'' answer, limits fixed in advance and blind tests of the stated confidence. I found no earlier example for an Indian inscription, but the search was a
+limited one, made online, and could have missed one. I do not claim the first use of probability for dating old astronomical records.
+
+\section{Historical evidence}\label{sec:record}
+The plates were published with a facsimile, a transcription and a translation by \citet{Fleet1877}. The date passage, as read again by \citet{Kielhorn1902}, gives five facts\known: 534 years of the Shaka king had \emph{elapsed}; it was
+the third year since the king's installation; the day was the new moon of Bhadrapada; the gift was made on account of an eclipse of the Sun; and the king was governing from Vatapinagari. In Fleet's translation:
+\begin{quote}``\ldots five hundred and thirty-four of the years of the \'Saka king having elapsed, in the third year of my own installation in the sovereignty, on the day of the new-moon of (the month) Bh\^adrapada, on account of an eclipse of the sun''\hfill\citep[p.~74]{Fleet1877}\end{quote}
+Vatapinagari is modern Badami in Karnataka\inferred, at $15.92^\circ$\,N, $75.68^\circ$\,E. The findspot of the plates is not known. I found no doubt about their genuineness in the works I read, but I have not seen the plates.
+
+Two eclipses have been defended.
+\begin{itemize}[nosep]
+\item \textbf{\First.} \citet{Fleet1887} chose it because it was a great eclipse visible at Badami. \citet{Ramesan1962} and \citet{Dikshit1980} agree.
+\item \textbf{\Second.} \citet{Fleet1888} left the question open, then \citet{Fleet1891} changed to this date, arguing that the year in the text must stand and that other records name eclipses which could not be seen. He had put the choice exactly: a mistake in the year, or an eclipse nobody in India saw. This paper puts numbers on the question he asked. \citet{Kielhorn1902} lists it, noting that it was not visible in India.
+\end{itemize}
+The books of Ramesan and Dikshit were read only as machine-made text, not from page images. The choice matters because the grant is dated in the king's third year, so it bears directly on when his reign began.
+
+The record was chosen from ten by rules written first (a readable source, a usable date, a known place and a real open question). The rules, scores and the nine others are in the repository.
+
+\section{Method}
+\subsection{Eclipses}
+Positions of the Sun, Moon and Earth come from JPL's DE441 \citep{Park2021}, read with Skyfield \citep{Rhodes2019}. An eclipse is found by minimising the distance of the Moon's shadow axis from the Earth's centre. In units of the Earth's radius
+that least distance is $\gamma$. For a unit vector $\hat{\mathbf e}$ along the axis and the Moon at $\mathbf m$,
+\begin{equation}\gamma=\min_t\,\bigl|\mathbf m-(\mathbf m\cdot\hat{\mathbf e})\,\hat{\mathbf e}\bigr|/R_\oplus .\end{equation}
+At a place where the Sun and Moon have apparent radii $r_\odot$, $r_m$ and separation $s$, the magnitude of a partial eclipse is the covered fraction of the Sun's diameter,
+\begin{equation} m=\frac{r_\odot+r_m-s}{2r_\odot}.\end{equation}
+An error in $\Delta T$ turns the Earth under a fixed shadow, so it moves the whole path east or west by $15''$ for each second. Around 613 I use $\Delta T=\DeltaT\pm\DeltaTErr$\,s: values of \citet{Stephenson2016} adjusted to the tidal acceleration in DE441, with the
+wider standard errors printed by NASA after \citet{MorrisonStephenson2004}.
+
+\subsection{Calendar}
+Each eclipse is given its Indian lunar month and Shaka year with the rules of the \emph{Surya-Siddhanta} \citep{Burgess1860}, under four conventions: months ending at the new moon or at the full moon, and extra months placed by true or by mean motions. The difference between the first two is vital here: the dark
+fortnight that ends in the same new moon is called Shravana in one system and Bhadrapada in the other. By true motions the engine also places an extra Bhadrapada right after the eclipse of 613, as \citet{Fleet1891} had noted.
+
+\subsection{Probability}
+Let $E$ be one of the \NCand{} solar eclipses within 100 elapsed years of the stated year, and $N$ the statement that no eclipse fits. With stated year $y$ and month $\mu$,
+\begin{equation}
+P(E\mid y,\mu)=\frac{(1-q)\,\pi(E)\,P(y\mid E)\,P(\mu\mid E)}{(1-q)\sum_{E'}\pi(E')\,P(y\mid E')\,P(\mu\mid E')+q/(201\times12)} ,
+\end{equation}
+where $q$ is the prior chance of $N$. Then the stated year and month are treated as random. The prior $\pi$ shares $1-r$ among eclipses visible at the place (at least a tenth of the Sun's diameter, Sun above the horizon) and $r$ among the rest. Visibility is averaged over $\Delta T$ and over the place:
+80\% within about 30\,km of Badami and 20\% spread by $3^\circ$\assumed. The sums are exact, so no sampling is needed.
+
+\begin{table}[t]\centering\small\caption{Main inputs. Counts are from \citet{Kielhorn1896}, with this record left out of the counts of eclipses.}\label{tab:inputs}
+\begin{tabular}{p{6.6cm}rp{6.6cm}}\toprule Input & Value & Basis\\\midrule
+$r$, record names an eclipse not visible there & 0.10 & 2 of 24, one of them doubtful, with a $\mathrm{Beta}(\frac12,\frac12)$ prior\\
+Year written one too low & 0.075 & ``about 20'' of 268 checkable dates\\
+Some other wrong year & 0.05 & assumed\\
+Year was really a current year & 0.021 & 1 of 41 remaining, before Shaka 1000\\
+Months end at the full moon & 0.5 & assumed; evidence for this dynasty is thin and partly this record\\
+Wrong month & 0.05 & assumed\\
+$q$, no eclipse fits & 0.20 & 12 of 60 eclipse records\\\bottomrule\end{tabular}\end{table}
+
+Table~\ref{tab:inputs} lists the inputs. The king's third year is not used: his accession is usually worked out from this same record, so using it would be circular. All inputs were committed to the public repository before the ranking was run. This was not a blind choice. I knew the two leading eclipses from the literature, and a rough hand estimate
+had already put 613 ahead. For that reason I took published counts wherever they existed.
+
+\section{Validation}
+\subsection{Astronomy}
+Pass limits were written before testing. For the total eclipse of 22 July 2009 the time of greatest eclipse is within \VzeroTime\,s of NASA's value, and at \VzeroCities{} Indian cities the largest differences from NASA's bulletin \citep{EspenakAnderson2008} are \VzeroCityTime\,s and \VzeroCityMag{} in magnitude.
+Table~\ref{tab:validation} compares all \NAll{} eclipses of the NASA catalogues \citep{EspenakMeeus2009solar,EspenakMeeus2009lunar}. None is missed. The comparison uses uniform time and NASA's own $\Delta T$ where one is needed, so a different $\Delta T$ model cannot look like an error or hide one.
+
+\begin{table}[t]\centering\small\caption{Engine against NASA's catalogues: 95th percentile of the absolute difference, with the limit fixed in advance. $^{\ast}$ marks a failure (for magnitude, the limit on the single worst case).}\label{tab:validation}
+\setlength{\tabcolsep}{4.5pt}\input{generated/validation}\end{table}
+\begin{figure}[t]\centering\includegraphics[width=\linewidth]{figures/validation}\caption{Differences from NASA for solar eclipses. Boxes are the limits. The curve before 500~CE comes from the ephemeris: the same code with DE422 stays inside.}\label{fig:validation}\end{figure}
+
+\textbf{What failed.} Before 500~CE the time limit of 180\,s is missed: \AncTime\,s for solar and \AncLunarTime\,s for lunar eclipses. The differences form a smooth curve (Figure~\ref{fig:validation}), and with DE422 the same code gives \AncCrossTime\,s. So the cause is the Moon's long-term motion in the ephemeris\inferred.
+That cross-check was designed after seeing the failure. A second rule, that every disagreement of type must be a near tie in magnitude, also fails there because of a few grazing eclipses; types agree in \AncType{} of cases. Everything from 500 to 2100~CE passes, and that range covers this record.
+
+The calendar was checked on \CalDates{} dates worked out by Kielhorn: weekday, lunar day and year agree in all of them and the month in \CalMonth.
+
+\subsection{Outside tools}
+The \IndN{} leading eclipses were recalculated with two other programs and the same $\Delta T$, against limits of 120\,s and 0.02 in magnitude. \emph{Astronomy Engine} \citep{CrossAstronomyEngine}, the tool named in advance, \textbf{failed}: it differs by up to \AeTime\,s and \AeMag. The gap is a few seconds in 1900 and grows with the square of time, as it
+would if its Moon had a tidal acceleration about \AeTidal$''$ per century squared weaker\inferred. The \emph{Swiss Ephemeris} \citep{SwissEph} in its analytic mode, added after that failure, passes: up to \SwTime\,s and \SwMag. It has its own eclipse code, but its theory was fitted to an older JPL ephemeris, so it is not
+fully independent. Both tools agree on what matters here: magnitude \AeFirst{} and \SwFirst{} at Badami in 613, and night there in 612.
+
+\subsection{Blind tests}
+I drew \BlindTotal{} imaginary records from real eclipses, damaged them with random errors, hid the answer and asked the engine. The baseline takes the year as written and picks the largest eclipse visible there. Code was frozen on a separate small set first. When the world behaves as assumed the engine is right in \BlindTop{} of cases (baseline \BlindBase) and its expected calibration error is \BlindECE. In five worlds that break the
+assumptions the worst calibration error is \BlindWorstECE{} (Table~\ref{tab:blind}, Figure~\ref{fig:blind}). There, when invisible eclipses are three times as common as assumed, the engine is overconfident.
+
+On \RealN{} real Shaka records with Kielhorn's own identification as the truth it is right \RealRight{} times and the baseline \RealBaseRight. This is weaker evidence than it looks. The same scholar supplied both the counts and the answers, so the test measures agreement with Kielhorn.
+
+\begin{table}[t]\centering\small\caption{Blind tests. ECE is the expected calibration error; the 90\% set is how often the smallest set with 90\% probability held the truth. Limits were fixed in advance; none was set for the ECE of the real records.}\label{tab:blind}
+\setlength{\tabcolsep}{4.5pt}\input{generated/blind}\end{table}
+\begin{figure}[t]\centering\includegraphics[width=\linewidth]{figures/blind}\caption{Left: stated confidence against the share that was right. Right: right answers of the engine and the baseline.}\label{fig:blind}\end{figure}
+
+\section{Results}
+\begin{table}[t]\centering\small\caption{The leading answers. Magnitude is the average at the place over the uncertainty in $\Delta T$ and position.}\label{tab:ranking}\setlength{\tabcolsep}{4.5pt}\input{generated/ranking}\end{table}
+\begin{figure}[t]\centering\includegraphics[width=\linewidth]{figures/maps}\caption{Path of the central shadow (gold; dotted lines show one standard error in $\Delta T$) and lines of equal magnitude with the Sun up (blue). In 612 the shadow crossed North America, the Atlantic and Africa while it was night at Badami. Coastlines: Natural Earth.}\label{fig:maps}\end{figure}
+
+Table~\ref{tab:ranking} gives the answer: \textbf{\First, with probability \FirstP}; \Second{} has \SecondP, no eclipse at all \NoneP, and all other eclipses together \OthersP. The odds between the first two are \Odds{} to 1. On the scale fixed in advance, 0.50 to 0.80 means ``leading but open''.
+
+At Badami the eclipse of \First{} covered \FirstMag{} of the Sun's diameter (\FirstMagLow{} to \FirstMagHigh{} within one standard error of $\Delta T$) at about \FirstHour{} local mean time, with the Sun $\FirstAlt^\circ$ high (Figure~\ref{fig:maps}). It was total a little to the south. The eclipse of \Second{} was at its height
+while the Sun was far below the horizon there.
+
+The reason for the ranking is simple. The 612 eclipse needs one unusual thing: a record that names an eclipse nobody local could see. The 613 eclipse also needs one: a year written one too low. In Kielhorn's lists these happen at similar rates. But there are many more invisible eclipses than visible ones to share the same probability, so
+any particular invisible eclipse is less likely beforehand. Neither eclipse fits if months ended at the new moon, because both then fall in Shravana.
+
+\section{Sensitivity}
+\begin{table}[t]\centering\footnotesize\caption{One assumption changed at a time. Labels A1 to A6 refer to the assumptions file.}\label{tab:sens}\input{generated/sensitivity}\end{table}
+\begin{figure}[t]\centering\includegraphics[width=\linewidth]{figures/posterior}\caption{Left: the result. Right: how it changes with the chance that a record names an eclipse that could not be seen. The dotted line is the value used.}\label{fig:posterior}\end{figure}
+
+\First{} leads in \SensKeep{} of \SensN{} single changes (Table~\ref{tab:sens}), but its probability ranges from \SensMin{} to \SensMax. It loses in three cases.
+\begin{enumerate}[nosep]
+\item \textbf{Visibility is ignored.} Then \Second{} leads. The crossing comes when about \FlipInvisible{} of records name an unseen eclipse (Figure~\ref{fig:posterior}); I use 0.10.
+\item \textbf{A year one too low is not treated as a known kind of mistake.} Then \Second{} and ``none'' are level. The crossing is at a rate of about \FlipShort; Kielhorn's count gives 0.075.
+\item \textbf{Months end only at the new moon.} Then no eclipse fits and ``none'' leads.
+\end{enumerate}
+Changing all the main inputs at once, \JointN{} times, leaves \First{} first in \JointLead{} of draws, with a 5th to 95th percentile range of \JointLow{} to \JointHigh. $\Delta T$ and the exact place hardly matter.
+
+\section{Limitations}
+\begin{itemize}[nosep]
+\item \textbf{The error rates rest on small, old counts.} Only two of 24 usable records name an unseen eclipse, and ``about 20'' is Kielhorn's own rounded number. All come from one scholar working in the 1890s, on dates from many dynasties and centuries.
+\item \textbf{The model is not blind.} I knew both candidates before writing it.
+\item \textbf{Later records stand in for early ones.} Seventh-century habits may have been different.
+\item \textbf{The mistakes are treated as independent}, and every visible eclipse as equally likely to be named. A near-total eclipse may have been more likely to prompt a gift; allowing for that raises \First.
+\item \textbf{Calculated eclipses.} Jacobi held that the eclipses in inscriptions were not always observed but calculated \citep[quoted in][p.~23]{SewellDikshit1896}. A priest working from a calendar could have used 612. The text cannot tell us.
+\item \textbf{Sources.} I worked from published editions, not the plates, and I do not read the script.
+\item \textbf{Scope.} One record was studied. The engine misses two of its limits before 500~CE and should not be used there without more work.
+\end{itemize}
+
+\section{Conclusion}
+The solar eclipse of \First{} fits the Hyderabad grant best, at \FirstP. That is a preference, not proof: about three times in ten the answer would be something else, by the model's own account. The number is useful because it shows what the dispute is really about. Better astronomy will not settle it. Better counts of how often early Deccan scribes wrote a year too low, named unseen eclipses, and ended their months at the full moon could.
+
+\section*{Data and code availability}
+All code, data tables, assumptions, limits, failed tests and the text of this paper are at \url{https://github.com/mradityaraj22/shadows-of-time}. One command, \texttt{uv run python scripts/reproduce.py}, rebuilds every number, table and figure. Eclipse predictions used for validation are by Fred Espenak and Jean Meeus (NASA's GSFC). The ephemeris excerpts are downloaded from JPL by a script.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\end{document}
