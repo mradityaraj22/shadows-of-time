@@ -18,16 +18,16 @@ _SE = np.array([430, 390, 360, 330, 290, 260, 240, 210, 180, 160, 140, 120, 100,
 @dataclasses.dataclass(frozen=True)
 class Model:
     """Every number here is explained in ASSUMPTIONS.md under the same label."""
-    invisible_solar: float = 2.5 / 25     # A1
-    invisible_lunar: float = 0.5 / 25     # A1
+    invisible_solar: float = 3.5 / 25     # A1 (2.5 / 25 before the review)
+    invisible_lunar: float = 1.5 / 25     # A1 (0.5 / 25 before the review)
     visible_from: float = 0.1             # A1: smallest magnitude that counts as visible
-    short_by_one: float = 20 / 268        # A2
+    short_by_one: float = 20 / 384        # A2 (20 / 268 before the review)
     other_year: float = 0.05              # A2
     current: float | None = None          # A2: None = Kielhorn's share for the period
     full_moon_months: float = 0.5         # A3
     mean_months: float = 0.5              # A3
     wrong_month: float = 0.05             # A3
-    none_fits: float = 0.20               # A4
+    none_fits: float = 11 / 60            # A4 (12 / 60 before the review)
     window: int = 100                     # years either side
     dt_model: str = "smh2016"             # A5
     dt_shift: float = 0.0                 # A5, in standard errors
@@ -35,6 +35,7 @@ class Model:
     near: float = 0.8                     # A6
     near_deg: float = 0.27                # A6: 30 km
     far_deg: float = 3.0                  # A6
+    invisible_pool: str = "all"           # sensitivity only: "central" = invisible eclipses count only if |gamma| < 1
     size_power: float = 0.0               # sensitivity only: favour larger visible eclipses
 
     def current_share(self, saka):
@@ -138,22 +139,17 @@ def visibility(kind, tge, rec, model, quick=True):
     return p, size
 
 
-def month_likelihood(table, month, model):
-    """P(stated month | eclipse), and the expired Saka year (true and mean months can differ only at new year)."""
-    like = np.zeros(len(table["tge"]))
-    for tag, w in (("true", 1 - model.mean_months), ("mean", model.mean_months)):
-        for system, v in (("purnimanta", model.full_moon_months), ("amanta", 1 - model.full_moon_months)):
-            like += w * v * np.where(table[f"{system}_{tag}"] == month, 1 - model.wrong_month, model.wrong_month / 11)
-    return like
-
-
-def year_likelihood(table, saka, model):
+def date_likelihood(table, saka, month, model):
+    """P(stated year and month | eclipse), and the two factors alone. One scribe uses one kind of extra month for both."""
     ty = model.year_table(saka)
-    like = np.zeros(len(table["tge"]))
+    both, year, mon = (np.zeros(len(table["tge"])) for _ in range(3))
     for tag, w in (("true", 1 - model.mean_months), ("mean", model.mean_months)):
         d = table[f"saka_{tag}"] - saka
-        like += w * np.select([d == 0, d == -1, d == 1, np.abs(d) <= model.window], [ty[0], ty[-1], ty[1], ty["other"]], 0.0)
-    return like
+        y = np.select([d == 0, d == -1, d == 1, np.abs(d) <= model.window], [ty[0], ty[-1], ty[1], ty["other"]], 0.0)
+        m = sum(v * np.where(table[f"{system}_{tag}"] == month, 1 - model.wrong_month, model.wrong_month / 11)
+                for system, v in (("purnimanta", model.full_moon_months), ("amanta", 1 - model.full_moon_months)))
+        both, year, mon = both + w * y * m, year + w * y, mon + w * m
+    return both, year, mon
 
 
 def rank(rec, model=Model(), vis=None):
@@ -164,9 +160,10 @@ def rank(rec, model=Model(), vis=None):
     p_vis, size = visibility(rec.eclipse, table["tge"], rec, model) if vis is None else vis
     r = model.invisible_solar if rec.eclipse == "solar" else model.invisible_lunar
     seen = p_vis * np.maximum(size, 1e-9) ** model.size_power
-    prior = (1 - r) * seen / seen.sum() + r * (1 - p_vis) / (1 - p_vis).sum()
-    ly, lm = year_likelihood(table, rec.saka, model), month_likelihood(table, rec.month, model)
-    joint = (1 - model.none_fits) * prior * ly * lm
+    unseen = (1 - p_vis) * (np.abs(table["gamma"]) < 1 if model.invisible_pool == "central" else 1)
+    prior = (1 - r) * seen / seen.sum() + r * unseen / unseen.sum()
+    both, ly, lm = date_likelihood(table, rec.saka, rec.month, model)
+    joint = (1 - model.none_fits) * prior * both
     none = model.none_fits / (2 * model.window + 1) / 12
     total = joint.sum() + none
     order = np.argsort(-joint)

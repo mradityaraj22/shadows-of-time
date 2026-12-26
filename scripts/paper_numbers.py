@@ -35,12 +35,12 @@ def table(name, spec, head, rows):
 
 
 def tex(s):
-    return s.replace("%", r"\%").replace("delta-T", r"$\Delta T$").replace("Delta-T", r"$\Delta T$").replace("&", r"\&")
+    return s.replace("%", r"\%").replace("delta-T", r"$\Delta T$").replace("Delta-T", r"$\Delta T$").replace("&", r"\&").replace("|gamma|", r"$|\gamma|$").replace("< 1", "$<1$")
 
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    v, cal, b, r, ind = (load(n) for n in ("validation", "calendar", "blind_test", "ranking", "independent"))
+    v, cal, b, r, ind, reg, regb = (load(n) for n in ("validation", "calendar", "blind_test", "ranking", "independent", "ranking_registered", "blind_test_registered"))
     a, c = r["top"][:2]
     N = {}
     # Engine
@@ -73,7 +73,11 @@ def main():
              BlindCover=pc(base["coverage90"]), RealN=real["cases"], RealTop=pc(real["top1"]), RealBase=pc(real["baseline_top1"]),
              RealRight=round(real["top1"] * real["cases"]), RealBaseRight=round(real["baseline_top1"] * real["cases"]),
              RealLog=f"{real['log_score']:.2f}", RealBaseLog=f"{real['baseline_log_score']:.2f}", BlindWorstECE=f"{max(x['ece'] for x in w.values()):.3f}",
-             RealConf=pc(real["mean_confidence"]))
+             RealConf=pc(real["mean_confidence"]), RealEcl=real["with_eclipse"], RealEclRight=real["right_when_eclipse_exists"],
+             RealEclBase=real["baseline_right_when_eclipse_exists"], NWorlds=len(w) - 1, RegBlindTop=pc(regb["simulated"]["as assumed"]["top1"]),
+             RegBlindECE=f"{regb['simulated']['as assumed']['ece']:.3f}")
+    worst = max((k for k in w), key=lambda k: w[k]["ece"])
+    N["BlindWorst"] = tex(worst)
     ok = lambda k: "pass" if b["checks"][k] else r"\textbf{fail}"
     rows = []
     for k, x in list(w.items()) + [("Real records", real)]:
@@ -93,6 +97,11 @@ def main():
              JointLead=pc(j["first_leads"]), JointLow=pc(j["quantiles"]["first"][0]), JointHigh=pc(j["quantiles"]["first"][2]),
              JointN=f"{j['draws']:,}", SensN=len(r["sensitivity"]), SensKeep=sum(s["leader"] == a["date"] for s in r["sensitivity"]),
              SensMin=pc(min(s["first"] for s in r["sensitivity"])), SensMax=pc(max(s["first"] for s in r["sensitivity"])))
+    N.update(RegFirstP=pc(reg["top"][0]["posterior"]), RegSecondP=pc(reg["top"][1]["posterior"]), RegNoneP=pc(reg["none"]), SensLose=len(r["sensitivity"]) - N["SensKeep"])
+    shorts, unseens = sorted({g[0] for g in r["grid"]}), sorted({g[1] for g in r["grid"]})
+    cell = {(g[0], g[1]): g for g in r["grid"]}
+    bold = lambda g: f"{100 * g[2]:.0f} / {100 * g[3]:.0f}" if g[2] >= max(g[3], g[4]) else r"\textit{" + f"{100 * g[2]:.0f} / {100 * g[3]:.0f}" + "}"
+    table("grid", "lrrrrr", ["Year one too low"] + [f"unseen {u:.2f}" for u in unseens], [[f"{s:.3f}"] + [bold(cell[s, u]) for u in unseens] for s in shorts])
     curve = r["curves"]["invisible_solar"]
     flip = next((x for x, f, s, n in curve if f < max(s, n)), None)
     N["FlipInvisible"] = "none" if flip is None else f"{flip:.2f}"

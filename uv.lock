@@ -436,6 +436,7 @@ wheels = [
 name = "shadows-of-time"
 version = "0.1.0"
 source = { editable = "." }
+default-groups = ["check", "dev"]
 dependencies = [
     { name = "astronomy-engine" },
     { name = "jplephem" },

@@ -48,12 +48,12 @@ def validation():
 
 def reliability():
     b = json.loads((ROOT / "results/blind_test.json").read_text())
-    fig, ax = plt.subplots(1, 2, figsize=(6.3, 2.7))
+    fig, ax = plt.subplots(1, 2, figsize=(6.3, 3.3))
     ax[0].plot([0, 1], [0, 1], color=GREY, lw=0.8, ls="--")
-    for name, colour in (("as assumed", BLUE), ("invisible eclipses commoner (0.30)", GOLD)):
+    for name, colour in (("as assumed", BLUE), ("unseen eclipses all large (|gamma| < 1)", GOLD)):
         r = np.array(b["simulated"][name]["reliability"])
         r = r[r[:, 2] >= 10]
-        ax[0].plot(r[:, 0], r[:, 1], "o-", color=colour, ms=4, lw=1, label=name.capitalize().replace(" (0.30)", ""))
+        ax[0].plot(r[:, 0], r[:, 1], "o-", color=colour, ms=4, lw=1, label={"as assumed": "As assumed"}.get(name, "Unseen commoner and large"))
     ax[0].set(xlabel="Confidence of the engine", ylabel="Share that was right", title="Is its confidence honest?", xlim=(0, 1.02), ylim=(0, 1.02))
     ax[0].legend(fontsize=7.5, loc="lower right")
     names = list(b["simulated"]) + ["real"]
@@ -63,7 +63,9 @@ def reliability():
     ax[1].barh(y + 0.19, ours, 0.36, color=BLUE, label="Engine")
     ax[1].barh(y - 0.19, base, 0.36, color=GREY, label="Baseline")
     short = {"as assumed": "As assumed", "invisible eclipses rarer (0.03)": "Invisible rarer", "invisible eclipses commoner (0.30)": "Invisible commoner",
-             "year errors doubled": "Year errors x2", "month errors doubled": "Month errors x2", "delta-T off by 2 standard errors": r"$\Delta T$ off by 2 s.e.", "real": "Real records"}
+             "year errors doubled": "Year errors x2", "month errors doubled": "Month errors x2", "delta-T off by 2 standard errors": r"$\Delta T$ off by 2 s.e.", "one-year-short errors 3 times as common": "Year one low x3",
+             "few months end at full moon (0.10)": "Full-moon months rare", "no eclipse fits twice as often": "None fits x2",
+             "unseen eclipses all large (|gamma| < 1)": "Unseen: common, large", "real": "Real records"}
     ax[1].set_yticks(y, [short[n] for n in names], fontsize=8)
     ax[1].set(xlabel="Share of right answers", title="Blind test", xlim=(0, 1))
     ax[1].legend(fontsize=7.5, loc="upper center", bbox_to_anchor=(0.4, -0.22), ncol=2)
@@ -74,7 +76,7 @@ def reliability():
 def maps():
     r = json.loads((ROOT / "results/ranking.json").read_text())
     fig, ax = plt.subplots(1, 2, figsize=(6.3, 3.5))
-    shapes = paths.land()
+    shapes, contours = paths.land(), []
     for a, c in zip(ax, r["top"][:2]):
         lon, lat = (np.arange(60, 100.1, 0.25), np.arange(0, 40.1, 0.25))
         wide = c["p_visible"] < 0.5
@@ -85,7 +87,7 @@ def maps():
         for s in shapes:
             a.fill(s[:, 0], s[:, 1], color="#ece7dc", ec="#b9b2a3", lw=0.3)
         cs = a.contour(lon, lat, size, levels=[0.01, 0.25, 0.5, 0.75, 0.9] if not wide else [0.01, 0.5], colors=BLUE, linewidths=0.6)
-        a.clabel(cs, fontsize=6, fmt=lambda v: "edge" if v < 0.1 else f"{v:g}")
+        contours.append((a, cs))
         for z, style in ((-1, ":"), (0, "-"), (1, ":")):
             sig = r["local"][c["date"]][1 + z]["delta_t"]
             _, pla, plo = paths.central_line(c["tt"], sig)
@@ -99,7 +101,11 @@ def maps():
         a.set_box_aspect(1)
     ax[0].set_ylabel("Latitude (degrees north)")
     fig.tight_layout()
+    fig.canvas.draw()
+    for a, cs in contours:      # only now, because the labels are placed by the final axis size
+        a.clabel(cs, fontsize=6, inline_spacing=2, fmt=lambda v: "edge" if v < 0.1 else f"{v:g}")
     save(fig, "maps")
+    fig.savefig(ROOT / "docs/maps.png", dpi=200)
 
 
 def posterior():

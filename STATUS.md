@@ -6,23 +6,24 @@ Updated 2026-12-26. Read this first if you are picking the project up.
 | --- | --- |
 | 1 Engine against NASA | Done. 500 to 2100 CE passes every limit. Before 500 CE the time limit and the type-margin rule **fail**, and stay reported as failed |
 | 2 Historical record | Done. Hyderabad plates of Pulakeshin II, see `docs/RECORD.md` |
-| 3 Bayesian ranking | Code and assumptions frozen. Real blind test (seed 2) runs first, then `scripts/investigate.py` once |
-| 4 Checks | Calendar check passed. Next: blind test, sensitivity, independent tool, fresh review, clean rebuild |
-| 5 Paper | Not started |
-| 6 Video | Not started |
-| 7 Handover | Not started |
+| 3 Bayesian ranking | Done, then corrected once after a review: 613 at 57%, 612 at 23%, no eclipse 16%. First version kept in `results/*_registered.json` |
+| 4 Checks | See the results table in `VALIDATION.md` |
+| 5 Paper | `paper/shadows-of-time.pdf`. Not submitted anywhere |
+| 6 Film | `video/shadows-of-time.mp4`, with marked spaces for three clips. Script and shot list in `video/SCRIPT.md` |
+| 7 Handover | `README.md`, `DEFENCE.md`, `website-handover/` |
+
+## Next
+1. Aditya reviews everything.
+2. Aditya films the three clips and records the voice; they go into the marked spaces in `video/render.py`.
+3. Only after Aditya says yes: a GitHub release, the website update, any post.
 
 ## How to run
 ```bash
 uv sync
-uv run python scripts/fetch_ephemeris.py     # small excerpts of JPL files, not committed
-uv run pytest
-uv run python scripts/validate.py            # NASA catalogue, about 3 minutes
-uv run python scripts/validate_calendar.py
-uv run python scripts/blind_test.py
-uv run python scripts/investigate.py
-uv run python scripts/independent_check.py
+uv run python scripts/reproduce.py    # everything except the film
+sh video/make.sh                      # the film; needs ffmpeg and Manim
 ```
+Single steps are listed in `scripts/reproduce.py`.
 
 ## Rules that must not change
 Limits live in `VALIDATION.md` and `ASSUMPTIONS.md` and are never loosened. Failures stay in `RESEARCH_LOG.md`.

@@ -12,19 +12,23 @@ RECORD = infer.Record("solar", 534, hindu.MONTHS.index("Bhadrapada"), 15.92, 75.
 BASE = infer.Model()
 
 CHANGES = {  # name: changed settings
+    "All numbers as fixed before the review": dict(invisible_solar=0.10, short_by_one=20 / 268, none_fits=0.20),
     "A1: strict count, no odd records (0.026)": dict(invisible_solar=0.5 / 19),
-    "A1: invisible eclipses 3 times as common (0.30)": dict(invisible_solar=0.30),
+    "A1: unseen eclipses twice as common (0.28)": dict(invisible_solar=0.28),
     "A1: visibility ignored (0.83, their share of all eclipses)": dict(invisible_solar=0.83),
+    "A1: unseen eclipses counted only if central (|gamma| < 1)": dict(invisible_pool="central"),
     "A1: visible means magnitude 0.02 or more": dict(visible_from=0.02),
     "A1: visible means magnitude 0.5 or more": dict(visible_from=0.5),
     "A1: larger visible eclipses favoured": dict(size_power=1.0),
-    "A2: one-year-short errors halved": dict(short_by_one=10 / 268),
-    "A2: one-year-short errors doubled": dict(short_by_one=40 / 268),
-    "A2: no one-year-short errors as a class": dict(short_by_one=0.05 / 199),
+    "A2: year one too low, only early dates, low count (0.035)": dict(short_by_one=0.035),
+    "A2: year one too low, only checkable early dates (0.094)": dict(short_by_one=0.094),
+    "A2: year one too low is no special class": dict(short_by_one=0.05 / 199),
     "A2: other wrong years 0.01": dict(other_year=0.01),
     "A2: other wrong years 0.15": dict(other_year=0.15),
     "A2: current years as common as after Saka 1000 (0.42)": dict(current=30 / 71),
     "A3: months end at new moon only": dict(full_moon_months=0.0),
+    "A3: one month in ten ends at full moon": dict(full_moon_months=0.1),
+    "A3: one month in four ends at full moon": dict(full_moon_months=0.25),
     "A3: months end at full moon only": dict(full_moon_months=1.0),
     "A3: true motions only": dict(mean_months=0.0),
     "A3: mean motions only": dict(mean_months=1.0),
@@ -97,13 +101,21 @@ def main():
             curve.append((float(x), float(post[a["date"]]), float(post[b["date"]]), float(r["none"])))
         flips[key] = curve
     out["curves"] = flips
+    # Two assumptions at once: how often unseen eclipses are named, against how often the year is one too low.
+    grid = []
+    for short in (0.02, 0.035, 20 / 384, 0.075, 0.094):
+        for unseen in (0.03, 0.07, 0.14, 0.20, 0.30):
+            r = infer.rank(RECORD, dataclasses.replace(BASE, short_by_one=short, invisible_solar=unseen), (base["p_visible"], base["size"]))
+            post = dict(zip([infer.label(t) for t in r["table"]["tge"]], r["posterior"]))
+            grid.append((short, unseen, float(post[a["date"]]), float(post[b["date"]]), float(r["none"])))
+    out["grid"] = grid
     # Random joint changes: draw every uncertain number at once.
     rng = np.random.default_rng(3)
     draws = []
     for _ in range(2000):
-        m = dataclasses.replace(BASE, invisible_solar=float(rng.beta(2.5, 22.5)), short_by_one=float(rng.beta(20.5, 248.5)),
+        m = dataclasses.replace(BASE, invisible_solar=float(rng.beta(3.5, 21.5)), short_by_one=float(rng.beta(6, 102)),
                                 other_year=float(rng.beta(2, 38)), current=float(rng.beta(1.5, 40.5)), full_moon_months=float(rng.beta(1, 1)),
-                                mean_months=float(rng.beta(1, 1)), wrong_month=float(rng.beta(2, 38)), none_fits=float(rng.beta(12.5, 48.5)))
+                                mean_months=float(rng.beta(1, 1)), wrong_month=float(rng.beta(2, 38)), none_fits=float(rng.beta(11.5, 49.5)), invisible_pool=("all", "central")[int(rng.integers(2))])
         r = infer.rank(RECORD, m, (base["p_visible"], base["size"]))
         post = dict(zip([infer.label(t) for t in r["table"]["tge"]], r["posterior"]))
         draws.append((post[a["date"]], post[b["date"]], r["none"]))
@@ -118,6 +130,8 @@ def main():
     print(json.dumps(out["local"], indent=1))
     for r in rows:
         print(f"{r['change']:62s} {r['first']:.2f} {r['second']:.2f} {r['none']:.2f}  {r['leader']}")
+    for g in out["grid"]:
+        print("grid", [round(x, 3) for x in g])
     print(out["joint"])
 
 

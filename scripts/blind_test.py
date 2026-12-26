@@ -1,7 +1,7 @@
 """Blind tests B1 to B4 of ASSUMPTIONS.md. Writes results/blind_test.json.
 
 uv run python scripts/blind_test.py tune    # seed 1, small, for finding bugs
-uv run python scripts/blind_test.py         # seed 2, the real test
+uv run python scripts/blind_test.py         # seed 3, the real test. Seed 2 was used before the review, see results/blind_test_registered.json
 """
 import csv
 import dataclasses
@@ -25,12 +25,15 @@ ENGINE = infer.Model()
 @dataclasses.dataclass(frozen=True)
 class World:
     """How the simulated scribes really behave. The engine never sees this."""
-    invisible: float = 0.10
-    invisible_lunar: float = 0.02
+    invisible: float = 0.14
+    invisible_lunar: float = 0.06
     year_errors: float = 1.0        # multiplies the chances of a wrong year
     wrong_month: float = 0.05
     dt_shift: float = 0.0
-    none: float = 0.20
+    none: float = 11 / 60
+    short: float = 20 / 384         # a year one too low
+    full_moon: float = 0.5
+    central_only: bool = False      # unseen eclipses are drawn only from |gamma| < 1
 
 
 WORLDS = {
@@ -40,6 +43,10 @@ WORLDS = {
     "year errors doubled": World(year_errors=2.0),
     "month errors doubled": World(wrong_month=0.10),
     "delta-T off by 2 standard errors": World(dt_shift=2.0),
+    "one-year-short errors 3 times as common": World(short=60 / 384),
+    "few months end at full moon (0.10)": World(full_moon=0.10),
+    "no eclipse fits twice as often": World(none=22 / 60),
+    "unseen eclipses all large (|gamma| < 1)": World(invisible=0.30, central_only=True),
 }
 
 
@@ -61,15 +68,15 @@ def simulate(world, rng):
         t = float(table["tge"][i])
         y = decimal_year(t)
         c = infer._local(kind, t).circumstances(plat, plon, delta_t(y) + z * infer.dt_sigma(y))
-        if (c["visible"] >= 0.1) == want_visible:
+        if (c["visible"] >= 0.1) == want_visible and (want_visible or not world.central_only or kind == "lunar" or abs(table["gamma"][i]) < 1):
             break
     motion = "mean" if rng.random() < 0.5 else "true"
-    system = "purnimanta" if rng.random() < 0.5 else "amanta"
+    system = "purnimanta" if rng.random() < world.full_moon else "amanta"
     month, year = int(table[f"{system}_{motion}"][i]), int(table[f"saka_{motion}"][i])
     if rng.random() < world.wrong_month:
         month = (month + int(rng.integers(1, 12))) % 12
     u = rng.random()
-    short, other = 20 / 268 * world.year_errors, 0.05 * world.year_errors
+    short, other = world.short * world.year_errors, 0.05 * world.year_errors
     if u < short:
         year -= 1
     elif u < short + other:
@@ -115,6 +122,7 @@ def summary(rows):
                 mean_confidence=float(g("confidence").mean()), ece=float(ece), coverage90=float(g("covered").mean()),
                 median_set=float(np.median(g("set_size"))), log_score=float(np.log(np.maximum(g("p_truth"), floor)).mean()),
                 brier=float(((g("confidence") - g("right")) ** 2).mean()),
+                right_when_eclipse_exists=int(g("right")[ne].sum()), baseline_right_when_eclipse_exists=int(g("baseline_right")[ne].sum()), with_eclipse=int(ne.sum()),
                 baseline_top1=float(g("baseline_right").mean()), baseline_when_eclipse_exists=float(g("baseline_right")[ne].mean()),
                 # The baseline is always certain. To give it a log score at all, let it be 90% sure.
                 baseline_log_score=float(np.where(g("baseline_right") > 0, np.log(0.9), np.log(floor)).mean()), reliability=table)
@@ -123,7 +131,7 @@ def summary(rows):
 def real_records():
     out = []
     for r in csv.DictReader(open(ROOT / "data/records/kielhorn.csv")):
-        if r["eclipse"] == "none":
+        if r["eclipse"] == "none" or r["id"] == "26:2":      # 26:2: Kielhorn worked out the month, the record does not state it
             continue
         rec = infer.Record(r["eclipse"], int(r["saka"]), hindu.MONTHS.index(r["month"]), float(r["lat"]), float(r["lon"]))
         truth = None
@@ -137,7 +145,7 @@ def real_records():
 def main(tune):
     for k in ("solar", "lunar"):
         infer.eclipses(k)
-    n, seed = (60, 1) if tune else (600, 2)
+    n, seed = (60, 1) if tune else (600, 3)
     jobs = [(w, seed, i) for w in (list(WORLDS)[:1] if tune else WORLDS) for i in range(n)]
     with mp.get_context("spawn").Pool(6) as pool:
         rows = pool.map(case, jobs, chunksize=20)

@@ -22,6 +22,9 @@ dev = [
     "pytest>=9.2.0",
 ]
 
+[tool.uv]
+default-groups = ["dev", "check"]
+
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"

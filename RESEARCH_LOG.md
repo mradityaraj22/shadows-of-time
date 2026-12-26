@@ -39,3 +39,16 @@ Newest last. Failures stay here.
 - **Added after that failure: Swiss Ephemeris, Moshier mode.** Own eclipse code and an analytic theory. Same limits: passed for all 8 leading eclipses, time within 58 s, magnitude within 0.004.
   Its theory was fitted to an older JPL ephemeris (DE404), so it is independent code but not a fully independent observation of the Moon.
 - Both tools agree on the fact that matters: at Badami the 613 eclipse covered about 0.98 of the Sun's diameter near noon, and the 612 eclipse happened at night.
+
+## 2026-12-26: critical review, and a weaker answer
+A reviewer worked on a copy without results, log or conclusions, and tried to break it. It got the same ranking from the code and confirmed the astronomy and calendar for 612 and 613. Real problems found:
+- **"About 20" had the wrong denominator.** It is counted in the list of 384 good dates, not in the 268 with details. Fixed. I then read the list itself: only four such dates are before Saka 1000, three marked "?" by Kielhorn.
+- **"Visible" had two meanings.** Kielhorn's is "in India", mine is "0.1 of the diameter at the place". Fixed.
+- **One record was counted as "no eclipse" and also given an eclipse.** Fixed.
+- **A test record leaked its answer** (month worked out by the scholar). Removed.
+- **Year and month could use different kinds of extra month in one record.** Fixed, no effect on 612 and 613.
+- **The joint random test used ranges that were too narrow.** Widened: 613 now leads in 70% of draws, not 88%.
+- **Untested assumption: which unseen eclipses count.** If only large ones do, the odds shrink to about 1.4 to 1. Now in the sensitivity table.
+- Noted and disclosed, not changed: the month of 613 is only about four hours from a boundary; the blind tests are partly circular; the real test records hardly cover unseen eclipses.
+
+Effect: 613 went from 69% to 57%, 612 from 13% to 23%, none from 15% to 16%. The label "leading but open" did not change. The corrected numbers are the result.

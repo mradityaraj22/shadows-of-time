@@ -72,3 +72,16 @@ NASA's table gives city positions only to 1 arcminute (up to 1.9 km), which is w
 ### V4. Independent tool
 - The candidate eclipses used in the final ranking are recalculated with Astronomy Engine (not based on JPL files), with the same
   delta-T. Limits: greatest eclipse within 120 s, and local magnitude within 0.02.
+
+## Results (added 2026-12-26, after the runs; the limits above are unchanged)
+| Check | Result |
+| --- | --- |
+| V1, V2 for 500 to 2100 CE | **Pass**, every limit |
+| V1, V2 before 500 CE | **Fail** on time: 95% within 309 s (solar) and 306 s (lunar), limit 180 s. Also the worst magnitude and the rule that type differences must be borderline. With JPL DE422 in place of DE441 the time limit passes (45 s), so most of the gap is between Moon theories |
+| V3 | **Pass**: 60 published dates, weekday, lunar day and year all agree, month 95% |
+| V4 with Astronomy Engine, as planned | **Fail**: up to 776 s and 0.09 in magnitude |
+| V4 with Swiss Ephemeris (Moshier), added after that failure | **Pass**: within 57 s and 0.004 |
+| B1 to B4, first run (seed 2) | **Pass** |
+| B1 to B4 after the review, new cases and four more worlds (seed 3) | **Pass**. Calibration error 0.031 as assumed, 0.072 in the worst world (year errors doubled) |
+
+Numbers: `results/validation.json`, `calendar.json`, `independent.json`, `blind_test.json`.
