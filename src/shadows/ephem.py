@@ -20,6 +20,7 @@ FLATTENING = 1 / 298.257223563
 SUN_RADIUS = 696000.0              # km, the conventional 959.63" at 1 au
 ERA_RATE = 1.00273781191135448     # rotations of the Earth per UT1 day
 J2000 = 2451545.0
+EPHEMERIS_SPAN = (990572.5, 2488436.5)
 
 
 @functools.lru_cache(maxsize=1)
@@ -28,6 +29,11 @@ def _segments():
         raise FileNotFoundError("Run: uv run python scripts/fetch_ephemeris.py")
     pairs: dict = {}
     for seg in SPK.open(str(PATH)).segments:
+        # DE441 is split in 1969, and the excerpt labels both halves with the full date range. Read the real range
+        # from the polynomials themselves.
+        init, length, coefficients = seg._data
+        n = coefficients.shape[-1]
+        seg.real_start, seg.real_end = J2000 + init / 86400.0, J2000 + (init + n * length) / 86400.0
         pairs.setdefault((seg.center, seg.target), []).append(seg)
     return pairs
 
@@ -39,7 +45,7 @@ def _pv(pair, jd, velocity=False):
     vel = np.empty((3, jd.size)) if velocity else None
     todo = np.ones(jd.size, bool)
     for seg in segs:
-        m = todo & (jd >= seg.start_jd) & (jd <= seg.end_jd)
+        m = todo & (jd >= seg.real_start) & (jd <= seg.real_end)
         if m.any():
             p, v = seg.compute_and_differentiate(jd[m])
             out[:, m] = p[:3]
@@ -49,6 +55,13 @@ def _pv(pair, jd, velocity=False):
     if todo.any():
         raise ValueError("date outside the ephemeris")
     return (out, vel) if velocity else out
+
+
+def use(name):
+    """Switch ephemeris: "de441" (default) or "de422" (cross-check, before 520 CE only)."""
+    global PATH
+    PATH = ROOT / "cache" / f"{name}_excerpt.bsp"
+    _segments.cache_clear()
 
 
 def _norm(v):

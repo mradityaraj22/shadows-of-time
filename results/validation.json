@@ -1,0 +1,461 @@
+{
+ "V0": {
+  "checks": {
+   "type": {
+    "value": "T",
+    "limit": "T",
+    "passed": true
+   },
+   "time_s": {
+    "value": -0.43846070766448975,
+    "limit": 3,
+    "passed": true
+   },
+   "gamma": {
+    "value": -2.8980186673147057e-05,
+    "limit": 0.0005,
+    "passed": true
+   },
+   "magnitude": {
+    "value": -1.3154053004171828e-05,
+    "limit": 0.001,
+    "passed": true
+   },
+   "place_deg": {
+    "value": 0.0009130719904382076,
+    "limit": 0.2,
+    "passed": true
+   },
+   "duration_s": {
+    "value": -0.13609785304191746,
+    "limit": 3,
+    "passed": true
+   },
+   "patna_start_s": {
+    "value": 0.25046720504769837,
+    "limit": 5,
+    "passed": true
+   },
+   "patna_end_s": {
+    "value": 0.15301673412295713,
+    "limit": 5,
+    "passed": true
+   },
+   "cities_time_s": {
+    "value": 2.2299623131752924,
+    "limit": 10,
+    "passed": true
+   },
+   "cities_magnitude": {
+    "value": 0.0013938864797244932,
+    "limit": 0.005,
+    "passed": true
+   }
+  },
+  "cities": 60
+ },
+ "V1": {
+  "modern": {
+   "eclipses": 1075,
+   "time_s": {
+    "n": 1075,
+    "median": 0.287666916847229,
+    "p95": 0.8383740484714506,
+    "worst": 1.2722522020339966,
+    "limit_p95": 5,
+    "limit_worst": 15,
+    "passed": true
+   },
+   "gamma": {
+    "n": 1075,
+    "median": 2.5179077843051623e-05,
+    "p95": 6.418136522554629e-05,
+    "worst": 8.23808102458079e-05,
+    "limit_p95": 0.0005,
+    "limit_worst": 0.002,
+    "passed": true
+   },
+   "magnitude": {
+    "n": 1075,
+    "median": 2.6625522178358452e-05,
+    "p95": 7.36297487482495e-05,
+    "worst": 0.00012756417321008184,
+    "limit_p95": 0.002,
+    "limit_worst": 0.005,
+    "passed": true
+   },
+   "duration_s": {
+    "n": 687,
+    "median": 0.2387409628939281,
+    "p95": 0.5511555917874201,
+    "worst": 0.6687864676259778,
+    "limit_p95": 4,
+    "limit_worst": null,
+    "passed": true
+   },
+   "place_deg": {
+    "n": 687,
+    "median": 0.03468065885078881,
+    "p95": 0.055809078468228704,
+    "worst": 0.06557934794341252,
+    "limit_p95": 0.3,
+    "limit_worst": null,
+    "passed": true
+   },
+   "type": {
+    "agree": 1.0,
+    "disagreements": 0,
+    "worst_margin": 0.0,
+    "passed": true
+   }
+  },
+  "medieval": {
+   "eclipses": 2340,
+   "time_s": {
+    "n": 2340,
+    "median": 1.2468047440052032,
+    "p95": 7.784017324447632,
+    "worst": 9.615538269281387,
+    "limit_p95": 30,
+    "limit_worst": 60,
+    "passed": true
+   },
+   "gamma": {
+    "n": 2340,
+    "median": 4.704568028188194e-05,
+    "p95": 9.355598269247256e-05,
+    "worst": 0.00012003302309449015,
+    "limit_p95": 0.002,
+    "limit_worst": 0.004,
+    "passed": true
+   },
+   "magnitude": {
+    "n": 2340,
+    "median": 3.742975324161346e-05,
+    "p95": 0.00012468450398711182,
+    "worst": 0.0001816286343362672,
+    "limit_p95": 0.003,
+    "limit_worst": 0.008,
+    "passed": true
+   },
+   "duration_s": {
+    "n": 1501,
+    "median": 0.2527969998889148,
+    "p95": 0.5631938836278323,
+    "worst": 0.7435765204094196,
+    "limit_p95": 6,
+    "limit_worst": null,
+    "passed": true
+   },
+   "place_deg": {
+    "n": 1501,
+    "median": 0.03677158531317217,
+    "p95": 0.06062431929014274,
+    "worst": 0.11559352156965647,
+    "limit_p95": 0.5,
+    "limit_worst": null,
+    "passed": true
+   },
+   "type": {
+    "agree": 0.9995726495726496,
+    "disagreements": 1,
+    "worst_margin": 0.002025889299936079,
+    "passed": true
+   }
+  },
+  "ancient": {
+   "eclipses": 5346,
+   "time_s": {
+    "n": 5346,
+    "median": 95.85014395415783,
+    "p95": 308.5528325289488,
+    "worst": 358.4333807229996,
+    "limit_p95": 180,
+    "limit_worst": 300,
+    "passed": false
+   },
+   "gamma": {
+    "n": 5346,
+    "median": 0.00047940086212147626,
+    "p95": 0.0017061139333851977,
+    "worst": 0.0022032455811848706,
+    "limit_p95": 0.005,
+    "limit_worst": 0.01,
+    "passed": true
+   },
+   "magnitude": {
+    "n": 5346,
+    "median": 4.5806736945097626e-05,
+    "p95": 0.0025075131709510114,
+    "worst": 0.03163924902020421,
+    "limit_p95": 0.006,
+    "limit_worst": 0.015,
+    "passed": false
+   },
+   "duration_s": {
+    "n": 3403,
+    "median": 0.2652662437635058,
+    "p95": 0.6362583623107093,
+    "worst": 1.8442875907812777,
+    "limit_p95": 10,
+    "limit_worst": null,
+    "passed": true
+   },
+   "place_deg": {
+    "n": 3408,
+    "median": 0.28833130651936134,
+    "p95": 1.0791962587368686,
+    "worst": 2.4443525346505273,
+    "limit_p95": 1.5,
+    "limit_worst": null,
+    "passed": true
+   },
+   "type": {
+    "agree": 0.9992517770295548,
+    "disagreements": 4,
+    "worst_margin": 0.04936854239093558,
+    "passed": false
+   }
+  },
+  "found": {
+   "catalogued": 9734,
+   "missed": 0,
+   "missed_any_size": 0,
+   "extra": 0,
+   "passed": true
+  }
+ },
+ "V2": {
+  "modern": {
+   "eclipses": 1093,
+   "time_s": {
+    "n": 1093,
+    "median": 0.43922513723373413,
+    "p95": 1.8751618266105636,
+    "worst": 3.4074246883392334,
+    "limit_p95": 5,
+    "limit_worst": 15,
+    "passed": true
+   },
+   "umbral_magnitude": {
+    "n": 1093,
+    "median": 6.41146562689876e-05,
+    "p95": 0.0001700850701413789,
+    "worst": 0.00026642375621954706,
+    "limit_p95": 0.003,
+    "limit_worst": 0.006,
+    "passed": true
+   },
+   "partial_min": {
+    "n": 685,
+    "median": 0.02837293857803047,
+    "p95": 0.06640632047307234,
+    "worst": 0.13595509579161558,
+    "limit_p95": 1,
+    "limit_worst": null,
+    "passed": true
+   },
+   "type": {
+    "agree": 1.0,
+    "disagreements": 0,
+    "worst_margin": 0.0,
+    "passed": true
+   }
+  },
+  "medieval": {
+   "eclipses": 2389,
+   "time_s": {
+    "n": 2389,
+    "median": 1.3492584228515625,
+    "p95": 7.834606468677521,
+    "worst": 10.85972785949707,
+    "limit_p95": 30,
+    "limit_worst": 60,
+    "passed": true
+   },
+   "umbral_magnitude": {
+    "n": 2389,
+    "median": 8.93365646079114e-05,
+    "p95": 0.00021145756174969496,
+    "worst": 0.00036049315943376126,
+    "limit_p95": 0.005,
+    "limit_worst": 0.01,
+    "passed": true
+   },
+   "partial_min": {
+    "n": 1508,
+    "median": 0.027229528443086792,
+    "p95": 0.06831983260921887,
+    "worst": 0.26962620633314316,
+    "limit_p95": 1.5,
+    "limit_worst": null,
+    "passed": true
+   },
+   "type": {
+    "agree": 1.0,
+    "disagreements": 0,
+    "worst_margin": 0.0,
+    "passed": true
+   }
+  },
+  "ancient": {
+   "eclipses": 5409,
+   "time_s": {
+    "n": 5409,
+    "median": 96.8060128390789,
+    "p95": 305.89483648538584,
+    "worst": 355.1223747432232,
+    "limit_p95": 180,
+    "limit_worst": 300,
+    "passed": false
+   },
+   "umbral_magnitude": {
+    "n": 5409,
+    "median": 0.000877115708961762,
+    "p95": 0.003119213258462316,
+    "worst": 0.003976297937675399,
+    "limit_p95": 0.01,
+    "limit_worst": 0.02,
+    "passed": true
+   },
+   "partial_min": {
+    "n": 3421,
+    "median": 0.0597186528311795,
+    "p95": 0.48050581217081856,
+    "worst": 2.1204750710899347,
+    "limit_p95": 2,
+    "limit_worst": null,
+    "passed": true
+   },
+   "type": {
+    "agree": 0.9994453688297282,
+    "disagreements": 3,
+    "worst_margin": 0.0009823323828122542,
+    "passed": true
+   }
+  },
+  "found": {
+   "catalogued": 9878,
+   "missed": 0,
+   "missed_any_size": 0,
+   "extra": 0,
+   "passed": true
+  }
+ },
+ "V1_de422": {
+  "ancient": {
+   "eclipses": 5346,
+   "time_s": {
+    "n": 5346,
+    "median": 12.281325459480286,
+    "p95": 45.09536996483803,
+    "worst": 70.1357290148735,
+    "limit_p95": 180,
+    "limit_worst": 300,
+    "passed": true
+   },
+   "gamma": {
+    "n": 5346,
+    "median": 0.00026650626613132153,
+    "p95": 0.0004629002714166275,
+    "worst": 0.0006146026283850858,
+    "limit_p95": 0.005,
+    "limit_worst": 0.01,
+    "passed": true
+   },
+   "magnitude": {
+    "n": 5346,
+    "median": 4.437973821402874e-05,
+    "p95": 0.0006936064751120767,
+    "worst": 0.0010506289699992177,
+    "limit_p95": 0.006,
+    "limit_worst": 0.015,
+    "passed": true
+   },
+   "duration_s": {
+    "n": 3403,
+    "median": 0.24946070376461194,
+    "p95": 0.5704975997526701,
+    "worst": 1.4373906374938699,
+    "limit_p95": 10,
+    "limit_worst": null,
+    "passed": true
+   },
+   "place_deg": {
+    "n": 3403,
+    "median": 0.0606452706786359,
+    "p95": 0.16925697343266108,
+    "worst": 0.4712245911605625,
+    "limit_p95": 1.5,
+    "limit_worst": null,
+    "passed": true
+   },
+   "type": {
+    "agree": 0.999438832772166,
+    "disagreements": 3,
+    "worst_margin": 0.05109361659857414,
+    "passed": false
+   }
+  },
+  "found": {
+   "catalogued": 5939,
+   "missed": 0,
+   "missed_any_size": 0,
+   "extra": 0,
+   "passed": true
+  }
+ },
+ "V2_de422": {
+  "ancient": {
+   "eclipses": 5408,
+   "time_s": {
+    "n": 5408,
+    "median": 12.633053585886955,
+    "p95": 46.115105431526885,
+    "worst": 76.68868079781532,
+    "limit_p95": 180,
+    "limit_worst": 300,
+    "passed": true
+   },
+   "umbral_magnitude": {
+    "n": 5408,
+    "median": 0.0004933760409509963,
+    "p95": 0.0008586753573838589,
+    "worst": 0.001174294836422396,
+    "limit_p95": 0.01,
+    "limit_worst": 0.02,
+    "passed": true
+   },
+   "partial_min": {
+    "n": 3421,
+    "median": 0.045846249259227534,
+    "p95": 0.1936791429980076,
+    "worst": 0.6884667617160716,
+    "limit_p95": 2,
+    "limit_worst": null,
+    "passed": true
+   },
+   "type": {
+    "agree": 0.9996301775147929,
+    "disagreements": 2,
+    "worst_margin": 0.0003306729474055192,
+    "passed": true
+   }
+  },
+  "found": {
+   "catalogued": 6010,
+   "missed": 0,
+   "missed_any_size": 1,
+   "extra": 0,
+   "passed": true
+  }
+ },
+ "passed": {
+  "V0": true,
+  "V1": false,
+  "V2": false,
+  "V1_de422": false,
+  "V2_de422": true,
+  "500 to 2100, everything": true
+ }
+}

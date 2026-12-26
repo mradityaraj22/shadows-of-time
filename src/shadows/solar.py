@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from .ephem import (EARTH_RADIUS, ERA_RATE, FLATTENING, SUN_RADIUS, orientation, sidereal_turns, sun_moon)
+from .ephem import (EARTH_RADIUS, EPHEMERIS_SPAN, ERA_RATE, FLATTENING, SUN_RADIUS, orientation, sidereal_turns, sun_moon)
 
 K_PENUMBRA = 0.272508
 K_UMBRA = 0.272281
@@ -27,7 +27,9 @@ def mean_new_moon(k):
 def lunation_range(jd0, jd1, phase=0.0):
     k0 = int(np.floor((jd0 - 2451550.1) / SYNODIC)) - 2
     k1 = int(np.ceil((jd1 - 2451550.1) / SYNODIC)) + 2
-    return np.arange(k0, k1 + 1) + phase
+    k = np.arange(k0, k1 + 1) + phase
+    t = mean_new_moon(k)
+    return k[(t > EPHEMERIS_SPAN[0] + 2) & (t < EPHEMERIS_SPAN[1] - 2)]
 
 
 def axis_geometry(jd):
@@ -110,7 +112,6 @@ def elements(tge, moon=None):
     ratio = (l1 - l2) / (l1 + l2)
     magnitude = np.where(central, ratio, (l1 - off) / (l1 + l2))
     umbral = central | (off < np.abs(l2))
-    magnitude = np.where(umbral & ~central, ratio, magnitude)
     kind = np.where(umbral, np.where(l2 < 0, "T", "A"), "P").astype("<U1")
     # Hybrid: total where greatest, annular at a sunrise or sunset end of the path (or the other way round).
     for i in np.flatnonzero(central):
