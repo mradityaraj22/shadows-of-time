@@ -40,7 +40,7 @@ Kielhorn found 5 of 29 genuine solar records and 7 of 31 genuine lunar ones nami
 If none fits, the stated year and month are treated as random: 1/201 and 1/12.
 
 ### A5. Delta-T
-Stephenson, Morrison and Hohenkerk (2016) values adjusted to DE441, with the standard errors printed by NASA from Morrison and Stephenson (2004), about 137 s around 612.
+Stephenson, Morrison and Hohenkerk (2016) values adjusted to DE441, with the standard errors printed by NASA from Morrison and Stephenson (2004), about 118 s around 612.
 That is wider than the newer paper's own error, on purpose.
 
 ### A6. Place
@@ -65,3 +65,4 @@ Tuning cases (seed 1) are for finding bugs. Test cases (seed 2) are run once the
 ## Changes after this point
 | Date | Change | Why | Effect on the answer |
 | --- | --- | --- | --- |
+| 2026-12-26 | A5 text said 137 s; the printed table gives 118 s | my arithmetic slip, found while writing the code, before any run | none, the rule is unchanged |
