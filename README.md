@@ -39,7 +39,7 @@ Needs [uv](https://docs.astral.sh/uv/), and LaTeX with `latexmk` for the PDF.
 uv sync
 uv run python scripts/reproduce.py
 ```
-It downloads small excerpts of two JPL files, runs every test, rebuilds every number, table and figure and the paper, and compares them with the results stored here. Allow 10 to 30 minutes. The film is separate: `video/make.sh`.
+It downloads small excerpts of two JPL files, runs every test, rebuilds every number, table and figure and the paper, and compares them with the results stored here. Allow 10 to 30 minutes.
 
 ## Where things are
 | Path | What |
@@ -49,10 +49,9 @@ It downloads small excerpts of two JPL files, runs every test, rebuilds every nu
 | `src/shadows/` | eclipses, calendar, probabilities |
 | `scripts/` | one script per result |
 | `results/` | every number, as JSON |
-| `video/` | the film, its script and licences |
 | `DEFENCE.md` | the project in simple words, and hard questions |
 
 ## Credits and licence
 Eclipse predictions used for testing are by Fred Espenak and Jean Meeus (NASA's GSFC). Ephemerides: JPL. Coastlines: Natural Earth. The dates come from the work of J. F. Fleet and Franz Kielhorn.
 
-Code: MIT, see [LICENSE](LICENSE). One check uses Swiss Ephemeris, which has its own licence (AGPL or commercial) and is installed separately. The text of the paper and the film are (c) 2026 Aditya Raj; please ask before republishing them.
+Code: MIT, see [LICENSE](LICENSE). One check uses Swiss Ephemeris, which has its own licence (AGPL or commercial) and is installed separately. The text of the paper is (c) 2026 Aditya Raj; please ask before republishing it.

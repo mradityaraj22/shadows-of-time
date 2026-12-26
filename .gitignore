@@ -9,7 +9,3 @@ __pycache__/
 .DS_Store
 # LaTeX and render scratch
 paper/build/
-video/media/
-video/build/
-# the film itself is too big for the repository
-video/*.mp4

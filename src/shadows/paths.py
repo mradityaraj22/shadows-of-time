@@ -1,4 +1,4 @@
-"""Shadow paths and magnitude maps, for figures and the video."""
+"""Shadow paths and magnitude maps, for the figures."""
 from __future__ import annotations
 
 import json

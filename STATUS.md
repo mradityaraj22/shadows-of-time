@@ -9,19 +9,17 @@ Updated 2026-12-26. Read this first if you are picking the project up.
 | 3 Bayesian ranking | Done, then corrected once after a re-check: 613 at 57%, 612 at 23%, no eclipse 16%. First version kept in `results/*_registered.json` |
 | 4 Checks | Done. Passes and failures are in the results table of `VALIDATION.md`. A clean clone rebuilt every number |
 | 5 Paper | `paper/shadows-of-time.pdf`. Not submitted anywhere |
-| 6 Film | Built by `video/make.sh` into `video/shadows-of-time.mp4` (about 80 MB, so kept out of git), with marked spaces for three clips. Script and shot list in `video/SCRIPT.md` |
+| 6 Video | Dropped. Aditya decided on 2026-12-26 not to make one |
 | 7 Handover | `README.md`, `DEFENCE.md`, `website-handover/` |
 
 ## Next
 1. Aditya reviews everything.
-2. Aditya films the three clips and records the voice; they go into the marked spaces in `video/render.py`.
-3. Only after Aditya says yes: a GitHub release, the website update, any post.
+2. Only after Aditya says yes: a GitHub release, the website update, any post.
 
 ## How to run
 ```bash
 uv sync
-uv run python scripts/reproduce.py    # everything except the film
-sh video/make.sh                      # the film; needs ffmpeg and Manim
+uv run python scripts/reproduce.py
 ```
 Single steps are listed in `scripts/reproduce.py`.
 
