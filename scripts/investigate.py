@@ -12,7 +12,7 @@ RECORD = infer.Record("solar", 534, hindu.MONTHS.index("Bhadrapada"), 15.92, 75.
 BASE = infer.Model()
 
 CHANGES = {  # name: changed settings
-    "All numbers as fixed before the review": dict(invisible_solar=0.10, short_by_one=20 / 268, none_fits=0.20),
+    "All numbers as fixed before the re-check": dict(invisible_solar=0.10, short_by_one=20 / 268, none_fits=0.20),
     "A1: strict count, no odd records (0.026)": dict(invisible_solar=0.5 / 19),
     "A1: unseen eclipses twice as common (0.28)": dict(invisible_solar=0.28),
     "A1: visibility ignored (0.83, their share of all eclipses)": dict(invisible_solar=0.83),

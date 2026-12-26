@@ -82,6 +82,6 @@ NASA's table gives city positions only to 1 arcminute (up to 1.9 km), which is w
 | V4 with Astronomy Engine, as planned | **Fail**: up to 776 s and 0.09 in magnitude |
 | V4 with Swiss Ephemeris (Moshier), added after that failure | **Pass**: within 57 s and 0.004 |
 | B1 to B4, first run (seed 2) | **Pass** |
-| B1 to B4 after the review, new cases and four more worlds (seed 3) | **Pass**. Calibration error 0.031 as assumed, 0.072 in the worst world (year errors doubled) |
+| B1 to B4 after the re-check, new cases and four more worlds (seed 3) | **Pass**. Calibration error 0.031 as assumed, 0.072 in the worst world (year errors doubled) |
 
 Numbers: `results/validation.json`, `calendar.json`, `independent.json`, `blind_test.json`.

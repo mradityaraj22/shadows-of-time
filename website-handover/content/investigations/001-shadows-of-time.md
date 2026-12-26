@@ -12,7 +12,7 @@ timeline:
   - date: 2026-12-26
     text: Chose the record, then fixed the assumptions before ranking anything.
   - date: 2026-12-26
-    text: First result, 69% for 613. A critical review found faults in my counts. Fixing them brought it down to 57%.
+    text: First result, 69% for 613. A re-check found faults in my counts. Fixing them brought it down to 57%.
 ---
 
 ## Why it matters

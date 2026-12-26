@@ -1,7 +1,7 @@
 """Blind tests B1 to B4 of ASSUMPTIONS.md. Writes results/blind_test.json.
 
 uv run python scripts/blind_test.py tune    # seed 1, small, for finding bugs
-uv run python scripts/blind_test.py         # seed 3, the real test. Seed 2 was used before the review, see results/blind_test_registered.json
+uv run python scripts/blind_test.py         # seed 3, the real test. Seed 2 was used before the re-check, see results/blind_test_registered.json
 """
 import csv
 import dataclasses

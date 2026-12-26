@@ -18,16 +18,16 @@ _SE = np.array([430, 390, 360, 330, 290, 260, 240, 210, 180, 160, 140, 120, 100,
 @dataclasses.dataclass(frozen=True)
 class Model:
     """Every number here is explained in ASSUMPTIONS.md under the same label."""
-    invisible_solar: float = 3.5 / 25     # A1 (2.5 / 25 before the review)
-    invisible_lunar: float = 1.5 / 25     # A1 (0.5 / 25 before the review)
+    invisible_solar: float = 3.5 / 25     # A1 (2.5 / 25 before the re-check)
+    invisible_lunar: float = 1.5 / 25     # A1 (0.5 / 25 before the re-check)
     visible_from: float = 0.1             # A1: smallest magnitude that counts as visible
-    short_by_one: float = 20 / 384        # A2 (20 / 268 before the review)
+    short_by_one: float = 20 / 384        # A2 (20 / 268 before the re-check)
     other_year: float = 0.05              # A2
     current: float | None = None          # A2: None = Kielhorn's share for the period
     full_moon_months: float = 0.5         # A3
     mean_months: float = 0.5              # A3
     wrong_month: float = 0.05             # A3
-    none_fits: float = 11 / 60            # A4 (12 / 60 before the review)
+    none_fits: float = 11 / 60            # A4 (12 / 60 before the re-check)
     window: int = 100                     # years either side
     dt_model: str = "smh2016"             # A5
     dt_shift: float = 0.0                 # A5, in standard errors

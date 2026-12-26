@@ -113,7 +113,7 @@ def main():
           [[i + 1, nice(t["date"]), t["saka_elapsed"], f"{t['month_new_moon']} / {t['month_full_moon']}", f"{t['p_visible']:.2f}", f"{t['magnitude_there']:.2f}",
             pc(t["posterior"], 1)] for i, t in enumerate(r["top"][:6])] + [["", r"\emph{None of them}", "", "", "", "", pc(r["none"], 1)]])
     table("sensitivity", "lrrrl", ["Change", N["First"], N["Second"], "None", "Leader"],
-          [[r"\emph{As fixed in advance}", pc(a["posterior"]), pc(c["posterior"]), pc(r["none"]), N["FirstYear"]]] +
+          [[r"\emph{As used}", pc(a["posterior"]), pc(c["posterior"]), pc(r["none"]), N["FirstYear"]]] +
           [[tex(s["change"]), pc(s["first"]), pc(s["second"]), pc(s["none"]), r"\emph{none}" if s["leader"] == "none" else s["leader"].split()[0]] for s in r["sensitivity"]])
     # Independent tool
     for tag, key in (("Ae", "astronomy_engine"), ("Sw", "swiss_moshier")):

@@ -18,7 +18,7 @@ A copper-plate grant of the early medieval king Pulakeshin II says he gave away 
 
 On a scale fixed before the ranking this is **leading but open**. It is not proof. Both dates were proposed by scholars long ago; what is new here is the ranking and the measured uncertainty.
 
-My first result was 69%. A critical review then found two counts used with the wrong definition and one record sorted wrongly. Fixing them brought it down to 57%. Both versions are kept.
+My first result was 69%. A re-check then found two counts used with the wrong definition and one record sorted wrongly. Fixing them brought it down to 57%. Both versions are kept.
 
 ## What passed and what failed
 | Check | Result |

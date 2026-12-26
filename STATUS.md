@@ -6,7 +6,7 @@ Updated 2026-12-26. Read this first if you are picking the project up.
 | --- | --- |
 | 1 Engine against NASA | Done. 500 to 2100 CE passes every limit. Before 500 CE the time limit and the type-margin rule **fail**, and stay reported as failed |
 | 2 Historical record | Done. Hyderabad plates of Pulakeshin II, see `docs/RECORD.md` |
-| 3 Bayesian ranking | Done, then corrected once after a review: 613 at 57%, 612 at 23%, no eclipse 16%. First version kept in `results/*_registered.json` |
+| 3 Bayesian ranking | Done, then corrected once after a re-check: 613 at 57%, 612 at 23%, no eclipse 16%. First version kept in `results/*_registered.json` |
 | 4 Checks | See the results table in `VALIDATION.md` |
 | 5 Paper | `paper/shadows-of-time.pdf`. Not submitted anywhere |
 | 6 Film | `video/shadows-of-time.mp4`, with marked spaces for three clips. Script and shot list in `video/SCRIPT.md` |

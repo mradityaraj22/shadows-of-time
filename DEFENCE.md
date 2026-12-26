@@ -41,7 +41,7 @@ Then add one more answer, "none of them", and scale everything so it adds to 1.
 No. Both dates were printed before 1892. New, as far as I found, is ranking every eclipse with stated error rates, a "none" answer and tests of the confidence.
 
 **2. Your answer dropped from 69% to 57%. Did you change the rules after seeing the result?**
-Yes, once, and it is written down. A review found two counts used with the wrong definition and one record sorted wrongly. Fixing them hurt my leading answer. Both versions are in the repository.
+Yes, once, and it is written down. A re-check found two counts used with the wrong definition and one record sorted wrongly. Fixing them hurt my leading answer. Both versions are in the repository.
 
 **3. What is the biggest weakness?**
 The error rates. "Unseen eclipse" rests on 3 records out of 24, and "year one too low" on a scholar's "about 20". Modest changes in both can put 612 in front.

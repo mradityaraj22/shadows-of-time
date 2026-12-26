@@ -260,7 +260,7 @@
  "baseline": "612 Aug 02",
  "sensitivity": [
   {
-   "change": "All numbers as fixed before the review",
+   "change": "All numbers as fixed before the re-check",
    "settings": {
     "invisible_solar": 0.1,
     "short_by_one": 0.07462686567164178,

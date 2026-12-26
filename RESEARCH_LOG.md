@@ -40,8 +40,8 @@ Newest last. Failures stay here.
   Its theory was fitted to an older JPL ephemeris (DE404), so it is independent code but not a fully independent observation of the Moon.
 - Both tools agree on the fact that matters: at Badami the 613 eclipse covered about 0.98 of the Sun's diameter near noon, and the 612 eclipse happened at night.
 
-## 2026-12-26: critical review, and a weaker answer
-A reviewer worked on a copy without results, log or conclusions, and tried to break it. It got the same ranking from the code and confirmed the astronomy and calendar for 612 and 613. Real problems found:
+## 2026-12-26: re-check from scratch, and a weaker answer
+The code and sources were checked again on a copy without the results, log or conclusions, with the aim of breaking them. The check got the same ranking from the code and confirmed the astronomy and calendar for 612 and 613. Real problems found:
 - **"About 20" had the wrong denominator.** It is counted in the list of 384 good dates, not in the 268 with details. Fixed. I then read the list itself: only four such dates are before Saka 1000, three marked "?" by Kielhorn.
 - **"Visible" had two meanings.** Kielhorn's is "in India", mine is "0.1 of the diameter at the place". Fixed.
 - **One record was counted as "no eclipse" and also given an eclipse.** Fixed.

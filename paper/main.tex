@@ -26,7 +26,7 @@
 Bhadrapada, when 534 years of the Shaka era had elapsed. Scholars have disagreed since the 1880s. The eclipse of \Second{} fits the year as
 written but happened at night in India. The eclipse of \First{} was nearly total at the king's capital, but falls one year late. I rank all \NCand{} solar
 eclipses within a century of the stated year with an explicit Bayesian model whose error rates come mostly from published counts of other Shaka dates, and
-which allows for the answer that no eclipse fits. The model was fixed before the ranking was run, and corrected once after a critical review found that two counts had been used with the wrong definition. The probabilities are \FirstP{} for \First, \SecondP{} for \Second{} and
+which allows for the answer that no eclipse fits. The model was fixed before the ranking was run, and corrected once, after a re-check found that two counts had been used with the wrong definition. The probabilities are \FirstP{} for \First, \SecondP{} for \Second{} and
 \NoneP{} for no eclipse at all; before the correction the first was \RegFirstP. By a scale set in advance this is ``leading but open'', not an identification. The answer depends most on how often scribes wrote a year one too low, how often records name eclipses that nobody
 local could see, and whether months ended at the full moon. The eclipse engine agrees with NASA's catalogues within every limit from 500 to 2100~CE; it misses two limits before 500~CE, and one of the two outside tools
 used as a check also missed its limits. Both failures are reported.
@@ -103,7 +103,7 @@ $q$, no eclipse fits & 0.18 & 11 of 60 eclipse records\\\bottomrule\end{tabular}
 
 Table~\ref{tab:inputs} lists the inputs. The king's third year is not used: his accession is usually worked out from this same record, so using it would be circular. All inputs were committed before the ranking was run.
 
-\textbf{What changed afterwards.} A critical review of the code and sources, made after the first ranking, found three faults in the inputs. Kielhorn counts eclipses ``visible in India'', but the model asks what could be seen at the place; by that rule one more of his 24 is unseen ($r$ was 0.10).
+\textbf{What changed afterwards.} A re-check of the code and sources, made after the first ranking, found three faults in the inputs. Kielhorn counts eclipses ``visible in India'', but the model asks what could be seen at the place; by that rule one more of his 24 is unseen ($r$ was 0.10).
 His ``about 20'' dates with the year one too low come from his whole list, not from the 268 with checkable details (the rate was 0.075). And one record counted as having no eclipse does have one, a month away ($q$ was 0.20). I corrected all three. The first result was \RegFirstP, \RegSecondP{} and \RegNoneP{} for 613, 612 and none. The corrections weaken my leading answer, and I report the corrected one as the result.
 Both versions are kept in the repository.
 
@@ -136,7 +136,7 @@ assumptions the worst calibration error is \BlindWorstECE{} (``\BlindWorst''; Ta
 On \RealN{} real Shaka records with Kielhorn's own identification as the truth it is right \RealRight{} times and the baseline \RealBaseRight{} (\RealEclRight{} and \RealEclBase{} of the \RealEcl{} that name a real eclipse; the baseline cannot answer ``none''). This is weaker evidence than it looks. Few of these records name an unseen eclipse, which is the hard case here. The same scholar supplied both the counts and the answers, so the test measures agreement with Kielhorn.
 
 \begin{table}[t]\centering\small\caption{Blind tests. ECE is the expected calibration error; the 90\% set is how often the smallest set with 90\% probability held the truth. Limits were fixed in advance; none was set for the ECE of the real records.}\label{tab:blind}
-\setlength{\tabcolsep}{4.5pt}\input{generated/blind}\end{table}
+\setlength{\tabcolsep}{4.5pt}\setlength{\tabcolsep}{4.5pt}\input{generated/blind}\end{table}
 \begin{figure}[t]\centering\includegraphics[width=\linewidth]{figures/blind}\caption{Left: stated confidence against the share that was right. Right: right answers of the engine and the baseline.}\label{fig:blind}\end{figure}
 
 \section{Results}
@@ -163,7 +163,7 @@ any particular unseen eclipse is much less likely beforehand. Neither eclipse fi
 \item \textbf{How months were counted.} If they ended only at the new moon, or nearly always did, no eclipse fits and ``none'' leads.
 \end{enumerate}
 Table~\ref{tab:grid} changes the first two together.
-Changing all the main inputs at once, over ranges widened after the review, \JointN{} times, leaves \First{} first in \JointLead{} of draws, with a 5th to 95th percentile range of \JointLow{} to \JointHigh. $\Delta T$ and the exact place hardly matter.
+Changing all the main inputs at once, over ranges widened after the re-check, \JointN{} times, leaves \First{} first in \JointLead{} of draws, with a 5th to 95th percentile range of \JointLow{} to \JointHigh. $\Delta T$ and the exact place hardly matter.
 
 \section{Limitations}
 \begin{itemize}[nosep]
