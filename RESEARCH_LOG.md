@@ -18,3 +18,10 @@ Newest last. Failures stay here.
   (|gamma| about 1.0) where the shadow edge just touches or misses the Earth. My rule measured closeness by magnitude, which is
   the wrong measure for those. Rule not changed; still reported as failed.
 - **What this means.** Everything from 500 to 2100 CE passes every limit. Work on records before 500 CE would need extra care, so I treat that as outside the tested range.
+
+## 2026-12-26: blind test, before the ranking
+- Tuning run (seed 1, 60 cases) found no bug that needed a change, and nothing was changed because of it.
+- Real test (seed 2): 3,600 simulated records in 6 worlds. All limits B1 to B4 passed. As assumed: right 83.0% against 47.8% for the baseline, calibration error 0.031.
+  Worst world (invisible eclipses three times as common as assumed): right 69.8%, a little overconfident (mean confidence 75.3%), calibration error 0.068.
+- 39 real records: right 37 times, baseline 25. The two misses are Indian Antiquary XXIII Nos. 39 and 72. These records come from the same scholar whose counts set
+  the assumptions, and his identifications are the "truth", so this is agreement with Kielhorn, not proof.

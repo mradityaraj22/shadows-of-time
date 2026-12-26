@@ -12,7 +12,7 @@ from shadows.ephem import ROOT
 from shadows.timescale import decimal_year, delta_t
 
 OUT = ROOT / "paper/figures"
-INK, GOLD, BLUE, GREY = "#1b1b1b", "#b07d12", "#2b4f7e", "#8a8a8a"
+INK, GOLD, BLUE, GREY = "#1b1b1b", "#a8760c", "#2f6bb0", "#8a8a8a"
 plt.rcParams.update({"font.family": "serif", "font.serif": ["STIXGeneral"], "mathtext.fontset": "stix", "font.size": 9, "axes.spines.top": False,
                      "axes.spines.right": False, "axes.edgecolor": INK, "axes.labelcolor": INK, "xtick.color": INK, "ytick.color": INK,
                      "legend.frameon": False, "pdf.fonttype": 42})
