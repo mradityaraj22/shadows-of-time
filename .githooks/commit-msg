@@ -1,0 +1,9 @@
+#!/bin/sh
+# Aditya Raj is the only author: refuse AI co-author and "Generated with" lines.
+if grep -qiE '^co-authored-by:|generated with|noreply@anthropic' "$1"; then
+  echo "commit-msg: co-author or 'Generated with' line found. Remove it." >&2; exit 1
+fi
+case "$(git config user.email)" in
+  *@users.noreply.github.com) ;;
+  *) echo "commit-msg: use the GitHub noreply email in this repo." >&2; exit 1;;
+esac

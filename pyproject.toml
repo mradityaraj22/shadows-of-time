@@ -1,0 +1,29 @@
+[project]
+name = "shadows-of-time"
+version = "0.1.0"
+description = "Which real eclipse fits an incomplete historical account best, and how certain can we be?"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "astronomy-engine>=2.1.19",
+    "jplephem>=2.24",
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.5",
+    "scipy>=1.18.1",
+    "skyfield>=1.55",
+]
+
+[dependency-groups]
+dev = [
+    "pymupdf>=2.3",
+    "pytest>=9.2.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/shadows"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

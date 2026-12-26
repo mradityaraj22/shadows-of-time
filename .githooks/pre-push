@@ -1,0 +1,7 @@
+#!/bin/sh
+# Runs before every push: private data check, then the tests.
+set -e
+python3 scripts/check_private.py
+bad=$(git log --format='%ae%n%ce' | grep -v '@users.noreply.github.com$' | sort -u || true)
+[ -z "$bad" ] || { echo "pre-push: a commit has a non-noreply email" >&2; exit 1; }
+uv run --frozen pytest -q

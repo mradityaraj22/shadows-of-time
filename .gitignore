@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.bsp
+*.bpc
+/cache/
+/sources-private/
+.private-patterns
+.DS_Store
+# LaTeX and render scratch
+paper/build/
+video/media/
+video/build/
