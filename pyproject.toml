@@ -10,6 +10,7 @@ dependencies = [
     "numpy>=2.5.5",
     "scipy>=1.18.1",
     "skyfield>=1.55",
+    "truststore>=0.10.5",
 ]
 
 [dependency-groups]
