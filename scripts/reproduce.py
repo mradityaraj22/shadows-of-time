@@ -12,7 +12,6 @@ from shadows.ephem import ROOT
 
 STEPS = [["scripts/fetch_ephemeris.py"], ["-m", "pytest", "-q"], ["scripts/validate.py"], ["scripts/validate_calendar.py"], ["scripts/blind_test.py"],
          ["scripts/investigate.py"], ["scripts/independent_check.py"], ["scripts/paper_numbers.py"], ["scripts/figures.py"]]
-EXPECTED_FAIL = {"scripts/validate.py": "known failures before 500 CE, see VALIDATION.md"}
 
 
 def differences(a, b, where=""):
@@ -32,9 +31,8 @@ def main():
         t = time.time()
         print(">>", *step, flush=True)
         code = subprocess.run([sys.executable, *step], cwd=ROOT, stdout=subprocess.DEVNULL).returncode
-        note = EXPECTED_FAIL.get(step[0])
-        print(f"   {time.time() - t:.0f} s", f"exit {code}" + (f" ({note})" if code and note else ""), flush=True)
-        if code and not note:
+        print(f"   {time.time() - t:.0f} s, exit {code}", flush=True)
+        if code:
             return code
     if shutil.which("latexmk"):
         code = subprocess.run(["latexmk", "-pdf", "-interaction=nonstopmode", "-halt-on-error", "-outdir=build", "main.tex"], cwd=ROOT / "paper",
