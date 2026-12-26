@@ -51,6 +51,9 @@ It downloads small excerpts of two JPL files, runs every test, rebuilds every nu
 | `results/` | every number, as JSON |
 | `DEFENCE.md` | the project in simple words, and hard questions |
 
+## Cite the paper
+Raj, A. (2026). *Shadows of Time: Which solar eclipse does the Hyderabad grant of Pulakeshin II mean, and how certain can we be?* Preprint, not peer reviewed. Zenodo. doi:10.5281/zenodo.25646183
+
 ## Credits and licence
 Eclipse predictions used for testing are by Fred Espenak and Jean Meeus (NASA's GSFC). Ephemerides: JPL. Coastlines: Natural Earth. The dates come from the work of J. F. Fleet and Franz Kielhorn.
 

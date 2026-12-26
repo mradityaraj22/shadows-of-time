@@ -9,3 +9,14 @@ version: 0.1.0
 date-released: 2026-12-26
 license: MIT
 repository-code: "https://github.com/mradityaraj22/shadows-of-time"
+preferred-citation:
+  type: generic
+  title: "Shadows of Time: Which solar eclipse does the Hyderabad grant of Pulakeshin II mean, and how certain can we be?"
+  authors:
+    - family-names: Raj
+      given-names: Aditya
+  year: 2026
+  publisher:
+    name: Zenodo
+  doi: 10.5281/zenodo.25646183
+  notes: "Preprint, not peer reviewed"
