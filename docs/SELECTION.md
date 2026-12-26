@@ -35,5 +35,5 @@ The maximum is 39. A tie goes to the higher S1, then S2.
 - Called ancient or medieval according to its actual date.
 
 ### Bias note
-AI tools used in this project already hold general knowledge of well-known Indian inscriptions, so the search is not
-blind. The rules are fixed first so that the choice can be checked by someone else.
+The better-known Indian eclipse inscriptions were already known in general terms before the search, so the search is
+not blind. The rules are fixed first so that the choice can be checked by someone else.
