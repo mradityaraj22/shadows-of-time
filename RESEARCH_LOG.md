@@ -25,3 +25,17 @@ Newest last. Failures stay here.
   Worst world (invisible eclipses three times as common as assumed): right 69.8%, a little overconfident (mean confidence 75.3%), calibration error 0.068.
 - 39 real records: right 37 times, baseline 25. The two misses are Indian Antiquary XXIII Nos. 39 and 72. These records come from the same scholar whose counts set
   the assumptions, and his identifications are the "truth", so this is agreement with Kielhorn, not proof.
+
+## 2026-12-26: the ranking, run once after the freeze
+- 23 July 613: 69%. 2 August 612: 13%. None of them: 15%. All others together: 3%. By the labels fixed in advance this is "leading but open", not "likely".
+- 613 leads in 21 of 24 sensitivity changes and in 88% of 2,000 joint random changes. It loses when visibility is ignored (612 leads), when one-year-short writing is not
+  treated as a known kind of mistake (612 and "none" tie), and when months may end only at new moon ("none" leads).
+- **Bug fixed after the run, no effect on the ranking:** the Sun's altitude printed for the night-time eclipse was taken at the wrong moment. The ranking was rerun and is identical.
+
+## 2026-12-26: independent tool
+- **FAILED: V4 with Astronomy Engine**, the tool named in VALIDATION.md. Greatest eclipse differs by about 700 s (limit 120 s) and local magnitude by up to 0.09 (limit 0.02).
+  The difference is a few seconds in 1900 and grows with the square of time, like a Moon with 4 arcsec per century squared less tidal slowing. That is what an older lunar
+  theory would give; I have not found its value stated in the tool's documents, so this is my inference. The limit was not changed.
+- **Added after that failure: Swiss Ephemeris, Moshier mode.** Own eclipse code and an analytic theory. Same limits: passed for all 8 leading eclipses, time within 58 s, magnitude within 0.004.
+  Its theory was fitted to an older JPL ephemeris (DE404), so it is independent code but not a fully independent observation of the Moon.
+- Both tools agree on the fact that matters: at Badami the 613 eclipse covered about 0.98 of the Sun's diameter near noon, and the 612 eclipse happened at night.

@@ -58,9 +58,11 @@ def local(tt):
     out = []
     for z in (-1, 0, 1):
         dt = float(delta_t(y) + z * infer.dt_sigma(y))
-        c = solar.Local(tt, step_min=0.5).circumstances(RECORD.lat, RECORD.lon, dt)
+        place = solar.Local(tt, step_min=0.5)
+        c = place.circumstances(RECORD.lat, RECORD.lon, dt)
+        height = place.contacts(RECORD.lat, RECORD.lon, dt)["altitude"]       # of the Sun at the local maximum, also at night
         hour = lambda t: float(((tt + t - dt / 86400 + RECORD.lon / 360 + 0.5) % 1) * 24)
-        out.append(dict(delta_t=dt, visible_magnitude=float(c["visible"]), altitude=float(c["altitude"]), geometric_magnitude=float(c["magnitude"]),
+        out.append(dict(delta_t=dt, visible_magnitude=float(c["visible"]), altitude=float(height), geometric_magnitude=float(c["magnitude"]),
                         total=bool(c["total"]), local_mean_time_of_max=hour(float(c["t_max"]))))
     return out
 
