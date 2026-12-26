@@ -1,6 +1,6 @@
 # Script and shot list
 
-Length: 84 seconds. 169 words, so speak slowly. The captions on screen are the script.
+Length: 84 seconds. 167 words, so speak slowly. The captions on screen are the script.
 Read it like you are telling a friend a strange story, not like a lesson. Leave the pauses.
 
 | Seconds | Line | On camera |
@@ -14,13 +14,13 @@ Read it like you are telling a friend a strange story, not like a lesson. Leave 
 | 22.3 to 27.3 | 504 solar eclipses, a century on either side. |  |
 | 27.6 to 31.0 | Only two came close. |  |
 | 31.6 to 34.3 | 2 August 612. The year is right. |  |
-| 34.6 to 38.0 | But over the king's city it was night. |  |
+| 34.6 to 38.0 | But over the king’s city it was night. |  |
 | 38.6 to 41.0 | 23 July 613. |  |
 | 41.2 to 45.6 | Near noon, the Moon covered 98% of the Sun over his city. |  |
 | 45.9 to 48.4 | But the year is wrong. By one. |  |
 | 48.9 to 51.2 | So where is the mistake? | clip 2 |
 | 51.4 to 54.6 | A wrong year? Or an eclipse that nobody there could see? | clip 2 |
-| 55.2 to 59.0 | In 1896 a scholar had counted how often old records make such mistakes. |  |
+| 55.2 to 59.0 | In 1896 a scholar counted how often such records are wrong. |  |
 | 59.3 to 64.0 | 613 came out 2.5 times likelier than 612. |  |
 | 64.6 to 69.2 | The best answer: 23 July 613. 57% sure. |  |
 | 69.5 to 73.4 | Not proof. The best answer, and how far to trust it. |  |

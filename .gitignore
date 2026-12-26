@@ -11,3 +11,5 @@ __pycache__/
 paper/build/
 video/media/
 video/build/
+# the film itself is too big for the repository
+video/*.mp4

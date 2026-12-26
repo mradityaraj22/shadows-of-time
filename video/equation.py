@@ -29,7 +29,7 @@ class Equation(Scene):
         rows = VGroup()
         xs = (-1.15, 1.15, 3.05)
         for h, x in zip(heads, xs):
-            h.move_to([x, 1.75, 0])
+            h.move_to([x, 1.75, 0]).align_to(heads[0], UP)
         for c, y, colour in ((a, 0.85, GOLD), (b, -0.25, IVORY)):
             name = tex(c["date"].split()[0], colour, 1.25).move_to([-3.3, y, 0])
             vals = [tex(num(v), colour, 1.0).move_to([x, y, 0]) for v, x in zip((c["prior"], c["p_year"], c["p_month"]), xs)]

@@ -52,3 +52,6 @@ The code and sources were checked again on a copy without the results, log or co
 - Noted and disclosed, not changed: the month of 613 is only about four hours from a boundary; the blind tests are partly circular; the real test records hardly cover unseen eclipses.
 
 Effect: 613 went from 69% to 57%, 612 from 13% to 23%, none from 15% to 16%. The label "leading but open" did not change. The corrected numbers are the result.
+
+## 2026-12-26: rebuild from a clean copy
+Cloned the public repository into an empty folder and ran `uv sync` and `scripts/reproduce.py`. It downloaded the ephemeris excerpts, ran every step and built the paper in about 21 minutes on a busy laptop. Every number matched the committed results.

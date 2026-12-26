@@ -30,13 +30,13 @@ CAPTIONS = [
     (22.3, 27.3, f"{N['NCand']} solar eclipses,\na century on either side."),
     (27.6, 31.0, "Only two\ncame close."),
     (31.6, 34.3, f"{N['Second']}.\nThe year is right."),
-    (34.6, 38.0, "But over the king's city\n*it was night.*"),
+    (34.6, 38.0, "But over the king’s city\n*it was night.*"),
     (38.6, 41.0, f"{N['First']}."),
     (41.2, 45.6, f"Near noon, the Moon covered\n*{round(100 * float(N['FirstMag']))}% of the Sun* over his city."),
     (45.9, 48.4, "But the year is wrong.\nBy one."),
     (48.9, 51.2, "So where is the mistake?"),
     (51.4, 54.6, "A wrong year? Or an eclipse\nthat nobody there could see?"),
-    (55.2, 59.0, "In 1896 a scholar had counted\nhow often old records make such mistakes."),
+    (55.2, 59.0, "In 1896 a scholar counted\nhow often such records are wrong."),
     (59.3, 64.0, f"613 came out {float(N['Odds']):.1f} times\nlikelier than 612."),
     (64.6, 69.2, f"The best answer: *{N['First']}.*\n{N['FirstP']} sure."),
     (69.5, 73.4, "Not proof. The best answer,\nand how far to trust it."),
@@ -279,8 +279,10 @@ def stars():
 
 def footnote(t):
     img = as_image(blank() + stars() * 0.35 * ease((t - 12) / 2))
-    scan = np.asarray(Image.open(ROOT / "video/assets/footnote_1877.png").convert("L").crop((0, 30, 1690, 126)).resize((960, 55), Image.LANCZOS), np.float32) / 255
-    ink = Image.new("RGBA", (960, 55), IVORY + (0,))
+    scan = np.asarray(Image.open(ROOT / "video/assets/footnote_1877.png").convert("L")).copy()
+    scan[:32, 300:] = scan[112:, 200:] = 255      # parts of the neighbouring notes
+    scan = np.asarray(Image.fromarray(scan[18:123]).resize((960, 60), Image.LANCZOS), np.float32) / 255
+    ink = Image.new("RGBA", (960, 60), IVORY + (0,))
     ink.putalpha(Image.fromarray((np.clip((0.75 - scan) / 0.5, 0, 1) * 255).astype(np.uint8)))
     put(img, ink, W / 2, 1010, 0.8 * float(ease((t - 14.6) / 0.8)))
     put(img, words("The note as printed. Indian Antiquary VI, page 74", 32, DIM, "Regular"), W / 2, 1090, float(ease((t - 14.8) / 0.8)))
