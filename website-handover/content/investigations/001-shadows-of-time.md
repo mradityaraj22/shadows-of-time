@@ -6,6 +6,7 @@ question: Given an incomplete historical account of an eclipse, which real eclip
 summary: A king gave away a village in the seventh century because of an eclipse of the Sun. Two real eclipses almost fit his record. I calculated all 504 from two centuries and worked out the odds. The best answer is 23 July 613, at 57%. That is a lead, not a proof.
 code: https://github.com/mradityaraj22/shadows-of-time
 paper: /papers/001-shadows-of-time.pdf
+preprint: https://doi.org/10.5281/zenodo.25646183
 ---
 
 ## Why it matters

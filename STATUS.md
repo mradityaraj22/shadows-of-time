@@ -8,7 +8,7 @@ Updated 2026-12-26. Read this first if you are picking the project up.
 | 2 Historical record | Done. Hyderabad plates of Pulakeshin II, see `docs/RECORD.md` |
 | 3 Bayesian ranking | Done, then corrected once after a re-check: 613 at 57%, 612 at 23%, no eclipse 16%. First version kept in `results/*_registered.json` |
 | 4 Checks | Done. Passes and failures are in the results table of `VALIDATION.md`. A clean clone rebuilt every number |
-| 5 Paper | `paper/shadows-of-time.pdf`. DOI 10.5281/zenodo.25646183 reserved on Zenodo; it works once Aditya publishes the record there |
+| 5 Paper | `paper/shadows-of-time.pdf`. Published as a preprint on Zenodo, https://doi.org/10.5281/zenodo.25646183. Not submitted to a journal |
 | 6 Video | Dropped. Aditya decided on 2026-12-26 not to make one |
 | 7 Handover | `README.md`, `DEFENCE.md`, `website-handover/` |
 
