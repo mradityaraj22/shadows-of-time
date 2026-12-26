@@ -17,6 +17,8 @@ The record is a copper-plate grant of Pulakeshin II, an early medieval king of t
 
 I calculated every solar eclipse within a century of the stated year. For each one I asked two things: could it be seen from the king's city, and how often do records like this get the year or month wrong? The error rates come mostly from counts published in 1896. I also allowed the answer that no eclipse fits.
 
+The picture at the top is a drawing, not a photo. It shows the Sun 98% covered, as I calculated it for the king's city on 23 July 613. The sky and its colours are artistic.
+
 ## Results
 
 - **23 July 613: 57%.** Nearly total at the city, close to noon. The year is one too late.
