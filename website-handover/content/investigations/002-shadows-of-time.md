@@ -1,11 +1,11 @@
 ---
-number: "001"
+number: "002"
 title: Shadows of Time
 status: Published
 question: Given an incomplete historical account of an eclipse, which real eclipse fits it best, and how certain can we be?
 summary: A king gave away a village in the seventh century because of an eclipse of the Sun. Two real eclipses almost fit his record. I calculated all 504 from two centuries and worked out the odds. The best answer is 23 July 613, at 57%. That is a lead, not a proof.
 code: https://github.com/mradityaraj22/shadows-of-time
-paper: /papers/001-shadows-of-time.pdf
+paper: /papers/002-shadows-of-time.pdf
 preprint: https://doi.org/10.5281/zenodo.25646183
 ---
 

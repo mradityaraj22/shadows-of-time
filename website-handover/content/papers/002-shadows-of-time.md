@@ -1,8 +1,8 @@
 ---
 title: "Shadows of Time: which solar eclipse does the Hyderabad grant of Pulakeshin II mean, and how certain can we be?"
 date: 2026-12-26
-investigation: "001"
-pdf: /papers/001-shadows-of-time.pdf
+investigation: "002"
+pdf: /papers/002-shadows-of-time.pdf
 ---
 
 **Preprint, not peer reviewed.** An independent student project. DOI: [10.5281/zenodo.25646183](https://doi.org/10.5281/zenodo.25646183)

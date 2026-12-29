@@ -4,8 +4,8 @@ Copy only after Aditya says yes. Paths match the `eternity-website` repository (
 
 | From here | To the website |
 | --- | --- |
-| `content/investigations/001-shadows-of-time.md` | same path, replaces the old file |
-| `content/papers/001-shadows-of-time.md` | same path, new |
-| `public/papers/001-shadows-of-time.pdf` | same path, new |
+| `content/investigations/002-shadows-of-time.md` | same path, replaces the old file |
+| `content/papers/002-shadows-of-time.md` | same path, new |
+| `public/papers/002-shadows-of-time.pdf` | same path, new |
 
 After copying, run `npm run check` there.

@@ -2,7 +2,7 @@
 
 **Given an incomplete historical account of an eclipse, which real eclipse fits it best, and how certain can we be?**
 
-ETERNITY, Investigation 001. By Aditya Raj. This is an independent student project. The University of Edinburgh, where I study, has not reviewed, funded or endorsed it.
+ETERNITY, Investigation 002. By Aditya Raj. This is an independent student project. The University of Edinburgh, where I study, has not reviewed, funded or endorsed it.
 
 ![The two candidate eclipses](docs/maps.png)
 
